@@ -3,7 +3,7 @@
 <style>body{margin:0;background:#0b0b0d;color:#fff;font-family:system-ui,Arial,sans-serif}.wrap{max-width:1180px;margin:auto;padding:24px 18px 60px}h1{margin:8px 0}.muted{color:#b9b9c2}.card{background:#151518;border:1px solid #2a2a30;border-radius:18px;padding:18px;margin:16px 0}input{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#0f0f12;color:#fff;margin:6px 0 12px}button{background:#e51d25;color:#fff;border:0;padding:13px 18px;border-radius:12px;font-weight:900;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.kpi{font-size:34px;font-weight:950}.label{color:#b9b9c2}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;border-bottom:1px solid #2a2a30;text-align:left;vertical-align:top}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}</style></head>
 <body><div class="wrap">
 <div style="color:#ff4b52;font-weight:900;letter-spacing:.18em">PS PRINTING</div><h1>Admin privé</h1>
-<p class="muted">Visites, clics commande WhatsApp, likes, commentaires et ventes confirmées depuis Google Sheets. La ville et la plateforme d’acquisition détaillées sont dans Google Analytics 4.</p>
+<p class="muted">Commandes WhatsApp avec nom, numéro et ville de livraison, visites, likes, commentaires et ventes depuis Google Sheets. Vous validez chaque commande : En attente, Payé, Non payé, Confirmée, Livrée... La ville et la plateforme d’acquisition détaillées sont dans Google Analytics 4.</p>
 <div class="card"><label>URL Apps Script (/exec)</label><input id="api" placeholder="https://script.google.com/macros/s/.../exec">
 <label>Clé admin (jamais publiée dans le code)</label><input id="key" type="password" autocomplete="current-password">
 <button id="load">Charger les données</button> <span id="msg" class="muted"></span></div>
@@ -16,11 +16,16 @@
 <div class="card"><div class="kpi" id="kComments">–</div><div class="label">Commentaires</div></div>
 <div class="card"><div class="kpi" id="kPending">–</div><div class="label">À modérer</div></div>
 <div class="card"><div class="kpi" id="kConv">–</div><div class="label">Conversion clic / visite</div></div>
+<div class="card"><div class="kpi" id="kOrders">–</div><div class="label">Commandes WhatsApp</div></div>
+<div class="card"><div class="kpi" id="kOrderPending">–</div><div class="label">Commandes en attente</div></div>
+<div class="card"><div class="kpi" id="kOrderPaid">–</div><div class="label">Commandes payées (€)</div></div>
+<div class="card"><div class="kpi" id="kOrderUnpaid">–</div><div class="label">Non payées / en attente (€)</div></div>
 </div>
 <div class="cols"><div class="card"><h2>Visites par heure</h2><div id="hours"></div></div>
 <div class="card"><h2>Appareils / navigateurs</h2><div id="devices"></div></div></div>
 <div class="cols"><div class="card"><h2>Produits les plus cliqués</h2><div id="products"></div></div>
 <div class="card"><h2>Sources de trafic</h2><div id="sources"></div></div></div>
+<div class="card"><h2>Commandes WhatsApp — validation</h2><p class="muted">Chaque commande envoyée depuis le site arrive ici avec nom, numéro et ville. Changez le statut puis cliquez Enregistrer.</p><div id="orders"></div></div>
 <div class="card"><h2>Commentaires à modérer</h2><div id="comments"></div></div>
 <div class="card"><h2>Dernières visites</h2><div id="visits"></div></div>
 </div>
@@ -32,6 +37,9 @@ function table(rows){if(!rows.length)return '<p class="muted">Aucune donnée.</p
 let API='',KEY='';
 async function moderate(id,status){await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'approve_comment',id,status,key:KEY})});load()}
 window.moderate=moderate;
+async function setOrderStatus(orderId,btn){const sel=btn.parentElement.querySelector('select');btn.disabled=true;btn.textContent='Enregistrement…';await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'update_order_status',order_id:orderId,status:sel.value,key:KEY})});load()}
+window.setOrderStatus=setOrderStatus;
+function esc(v){return String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 async function load(){
  API=$('api').value.trim();KEY=$('key').value;localStorage.setItem('ps_api',API);
  if(!API||!KEY){$('msg').textContent='Entrez l’URL et la clé.';return}
@@ -52,6 +60,14 @@ async function load(){
  $('sources').innerHTML=table(countBy(d.visits,v=>v.utm_source||v.referrer||'Direct'));
  const pending=d.comments.filter(c=>c.status==='pending');
  $('comments').innerHTML=pending.length?pending.map(c=>'<div style="border-bottom:1px solid #2a2a30;padding:12px 0"><b>'+c.name+'</b> · '+c.product+' · '+c.rating+'/5<p>'+c.comment+'</p><button onclick="moderate(\''+c.id+'\',\'approved\')">Approuver</button> <button style="background:#333" onclick="moderate(\''+c.id+'\',\'rejected\')">Refuser</button></div>').join(''):'<p class="muted">Rien à modérer.</p>';
+ const orders=d.orders||[];
+ $('kOrders').textContent=orders.length;
+ $('kOrderPending').textContent=orders.filter(o=>o.status==='En attente').length;
+ const amt=o=>Number(String(o.amount_eur||'').replace(',','.'))||0;
+ $('kOrderPaid').textContent=orders.filter(o=>o.status==='Payé'||o.status==='Livrée').reduce((a,o)=>a+amt(o),0).toFixed(2)+' €';
+ $('kOrderUnpaid').textContent=orders.filter(o=>['En attente','Non payé','Confirmée'].includes(o.status)).reduce((a,o)=>a+amt(o),0).toFixed(2)+' €';
+ const statuses=['En attente','Payé','Non payé','Confirmée','En préparation','Expédiée','Livrée','Annulée'];
+ $('orders').innerHTML=orders.length?orders.map(o=>'<div style="border-bottom:1px solid #2a2a30;padding:14px 0"><b>'+esc(o.order_id)+'</b> · '+new Date(o.timestamp).toLocaleString('fr-FR')+'<br><b>'+esc(o.name)+'</b> · '+esc(o.phone)+' · Ville : <b>'+esc(o.city)+'</b>'+(o.amount_eur?' · <b>'+esc(o.amount_eur)+' €</b>':'')+'<p class="muted" style="white-space:pre-wrap">'+esc(o.message)+'</p><div style="display:flex;gap:10px;flex-wrap:wrap"><select style="padding:12px;border-radius:12px;background:#0f0f12;color:#fff;border:1px solid #333">'+statuses.map(st=>'<option '+(st===o.status?'selected':'')+'>'+st+'</option>').join('')+'</select><button onclick="setOrderStatus(\''+esc(o.order_id)+'\',this)">Enregistrer le statut</button><a href="https://wa.me/'+String(o.phone).replace(/\D/g,'').replace(/^0/,'33')+'" target="_blank" style="align-self:center;color:#25d366;font-weight:900">Contacter sur WhatsApp</a></div></div>').join(''):'<p class="muted">Aucune commande enregistrée pour le moment.</p>';
  $('visits').innerHTML=table(d.visits.slice(-30).reverse().map(v=>[new Date(v.timestamp).toLocaleString('fr-FR'),v.device,v.browser,v.os,v.utm_source||v.referrer||'Direct',v.language]));
 }
 $('load').onclick=load;

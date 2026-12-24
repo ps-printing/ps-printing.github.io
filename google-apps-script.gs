@@ -12,7 +12,8 @@ const SHEETS = {
   Leads: ['timestamp','product','size','price','channel','session_id','page','device','browser','os'],
   Likes: ['timestamp','product','session_id','device','browser'],
   Comments: ['timestamp','id','name','product','rating','comment','status','session_id'],
-  Sales: ['date','order_id','product','size','quantity','amount_eur','channel','status','city','notes']
+  Sales: ['date','order_id','product','size','quantity','amount_eur','channel','status','city','notes'],
+  Orders: ['timestamp','order_id','name','phone','city','message','amount_eur','status','channel','page','session_id','updated_at']
 };
 
 function setup() {
@@ -61,6 +62,18 @@ function doPost(e) {
       const id = Utilities.getUuid();
       sheet_('Comments').appendRow([now,id,clean_(data.name,80),clean_(data.product,150),Math.max(1,Math.min(5,Number(data.rating)||5)),clean_(data.comment,1000),'pending',clean_(data.session_id,80)]);
       return json_({ok:true,id:id,status:'pending'});
+    } else if (data.action === 'order') {
+      if (!clean_(data.name,100) || clean_(data.phone,40).replace(/\D/g,'').length < 8 || !clean_(data.city,100)) return json_({ok:false,error:'missing_customer_details'});
+      const orderId = clean_(data.order_id,60) || Utilities.getUuid();
+      sheet_('Orders').appendRow([now,orderId,clean_(data.name,100),clean_(data.phone,40),clean_(data.city,100),clean_(data.message,2000),clean_(data.amount_eur,30),'En attente',clean_(data.channel,50)||'WhatsApp',clean_(data.page,300),clean_(data.session_id,80),now]);
+      return json_({ok:true,order_id:orderId,status:'En attente'});
+    } else if (data.action === 'update_order_status') {
+      if (!isAdmin_(data.key)) return json_({ok:false,error:'unauthorized'});
+      const allowed = ['En attente','Payé','Non payé','Confirmée','En préparation','Expédiée','Livrée','Annulée'];
+      if (!allowed.includes(data.status)) return json_({ok:false,error:'bad_status'});
+      const sh = sheet_('Orders'); const values = sh.getDataRange().getValues();
+      for (let i=1;i<values.length;i++) if (values[i][1] === data.order_id) { sh.getRange(i+1,8).setValue(data.status); sh.getRange(i+1,12).setValue(now); return json_({ok:true}); }
+      return json_({ok:false,error:'not_found'});
     } else if (data.action === 'approve_comment') {
       if (!isAdmin_(data.key)) return json_({ok:false,error:'unauthorized'});
       const sh = sheet_('Comments'); const values = sh.getDataRange().getValues();
@@ -89,7 +102,8 @@ function doGet(e) {
       leads: rows_('Leads').slice(-1000),
       likes: rows_('Likes').slice(-2000),
       comments: rows_('Comments').slice(-500).reverse(),
-      sales: rows_('Sales').slice(-1000)
+      sales: rows_('Sales').slice(-1000),
+      orders: rows_('Orders').slice(-1000).reverse()
     });
   }
   return json_({ok:true,service:'PS Printing data API'});
