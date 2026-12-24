@@ -28,7 +28,7 @@ function setup() {
     sh.setFrozenRows(1);
   });
   const props = PropertiesService.getScriptProperties();
-  props.setProperty('ADMIN_KEY', '2031');
+  props.setProperty('ADMIN_KEY', 'CHANGEZ-CETTE-CLE');
   props.setProperty('SHEET_ID', ss.getId());
   const p = ss.getSheetByName('Products');
   if (p.getLastRow() < 2) SEED_PRODUCTS.forEach(r => p.appendRow(r));
@@ -48,7 +48,7 @@ function rows_(name) {
   return values.slice(1).filter(r=>r.join('')!=='').map(r => Object.fromEntries(head.map((h,i)=>[h,r[i]])));
 }
 function isAdmin_(key) {
-  const expected = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || '2031';
+  const expected = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || 'CHANGEZ-CETTE-CLE';
   return key && String(key) === String(expected);
 }
 function deleteRowBy_(sheetName, colIndex, value) {
