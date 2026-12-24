@@ -24,7 +24,7 @@ function setup() {
   const ss = ss_();
   Object.keys(SHEETS).forEach(name => {
     let sh = ss.getSheetByName(name) || ss.insertSheet(name);
-    if (sh.getLastRow() === 0) sh.appendRow(SHEETS[name]);
+    sh.getRange(1,1,1,SHEETS[name].length).setValues([SHEETS[name]]);
     sh.setFrozenRows(1);
   });
   const props = PropertiesService.getScriptProperties();
