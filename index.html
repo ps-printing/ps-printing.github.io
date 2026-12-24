@@ -298,10 +298,10 @@ document.getElementById('heroPrev').onclick=()=>{hi=(hi-1+hero.length)%hero.leng
 setInterval(()=>{hi=(hi+1)%hero.length;showHero()},7000);
 
 /* Commande : nom + numéro + ville obligatoires, enregistrée dans l'admin */
-let pending={product:'Commande PS Collections',size:'',price:''};
+let pending={product:'Commande PS Collections',size:'',price:'',img:''};
 const modal=document.getElementById('orderModal');
-function openOrder(product,size,price){
- pending={product,size,price};
+function openOrder(product,size,price,img){
+ pending={product,size,price,img:img||''};
  document.getElementById('orderSummary').textContent=product+(size?' · Taille '+size:'')+(price?' · '+price:'');
  const saved=JSON.parse(localStorage.getItem('ps_customer')||'{}');
  document.getElementById('oName').value=saved.name||'';
@@ -312,10 +312,10 @@ function openOrder(product,size,price){
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-order]');
  if(b){const card=b.closest('.card');const p=PRODUCTS.find(x=>x.name===b.dataset.order);const qty=Number(card.dataset.qty||1);
-  openOrder(p.name+' × '+qty,card.querySelector('.size.active').dataset.size,fmt(p.price*qty));
+  openOrder(p.name+' × '+qty,card.querySelector('.size.active').dataset.size,fmt(p.price*qty),p.img);
   send({action:'lead',product:p.name+' x'+qty,size:card.querySelector('.size.active').dataset.size,price:fmt(p.price*qty),channel:'WhatsApp'});return}
  const look=e.target.closest('[data-order-look]');
- if(look){const card=look.closest('.card');const qty=Number(card.dataset.qty||1);const unit=parseFloat(look.dataset.price.replace(',','.'));openOrder(look.dataset.orderLook+' × '+qty,'M',fmt(unit*qty));send({action:'lead',product:look.dataset.orderLook,size:'M',price:look.dataset.price,channel:'WhatsApp'});return}
+ if(look){const card=look.closest('.card');const qty=Number(card.dataset.qty||1);const unit=parseFloat(look.dataset.price.replace(',','.'));openOrder(look.dataset.orderLook+' × '+qty,'M',fmt(unit*qty),card.querySelector('img')?card.querySelector('img').getAttribute('src'):'');send({action:'lead',product:look.dataset.orderLook,size:'M',price:look.dataset.price,channel:'WhatsApp'});return}
  if(e.target.closest('[data-order-generic]'))openOrder('Commande / question PS Collections','','');
 });
 document.getElementById('oCancel').onclick=()=>modal.style.display='none';
@@ -331,7 +331,7 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
  const orderId='PS-'+Date.now().toString(36).toUpperCase();
  const message='Bonjour PS Printing, je souhaite commander : '+pending.product+(pending.size?' — Taille '+pending.size:'')+(pending.price?' — '+pending.price:'')+'. Merci de me confirmer la disponibilité.';
  await send({action:'order',order_id:orderId,name,phone,city,message,amount_eur:pending.price?pending.price.replace(' €','').replace(',','.'):'',status:'En attente',channel:'WhatsApp'});
- const final=message+'\n\nCommande : '+orderId+'\nNom : '+name+'\nNuméro WhatsApp : '+phone+'\nVille de livraison : '+city;
+ const final=message+(pending.img?'\n\n📸 Photo du produit : https://ps-printing.github.io/'+pending.img.replace(/^\//,''):'')+'\n\nCommande : '+orderId+'\nNom : '+name+'\nNuméro WhatsApp : '+phone+'\nVille de livraison : '+city;
  modal.style.display='none';btn.disabled=false;btn.textContent='Enregistrer et envoyer sur WhatsApp';
  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(final),'_blank');
 });
