@@ -1304,7 +1304,7 @@ footer.main-footer{background:#f7f5f2;color:var(--text-main)}
 </div>
 <script>
 (function(){
-const CONFIG={apiUrl:'',ga4Id:''};
+const CONFIG={apiUrl:'https://script.google.com/macros/s/AKfycbzSgMuM_5jO3OWYkOh3XoH5qfQCqCNIUMIu1Rqb2EZ2oHWJ28t8vYraF_vSbTza_Sk7Mw/exec',ga4Id:''};
 const sessionId=localStorage.getItem('ps_session')||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));localStorage.setItem('ps_session',sessionId);
 function info(){const ua=navigator.userAgent;return{device:/Mobi|Android|iPhone/i.test(ua)?'Mobile':'Desktop',browser:ua.includes('Edg')?'Edge':ua.includes('Chrome')?'Chrome':ua.includes('Safari')?'Safari':ua.includes('Firefox')?'Firefox':'Autre',os:ua.includes('iPhone')||ua.includes('iPad')?'iOS':ua.includes('Android')?'Android':ua.includes('Windows')?'Windows':ua.includes('Mac')?'macOS':'Autre'}}
 async function send(payload){if(!CONFIG.apiUrl)return;try{await fetch(CONFIG.apiUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...payload,session_id:sessionId,page:location.href,...info()})})}catch(e){}}
@@ -1328,7 +1328,7 @@ function render(filter='all'){
 }
 async function loadPublic(){
  const box=document.getElementById('psncComments');
- if(!CONFIG.apiUrl){box.innerHTML='<p style="color:#a1a1aa">Les avis apparaîtront ici après la connexion Google Sheets.</p>';return}
+ if(!CONFIG.apiUrl){box.innerHTML='<p style="color:#a1a1aa">Aucun avis publié pour le moment. Soyez le premier !</p>';return}
  try{const d=await(await fetch(CONFIG.apiUrl+'?action=public')).json();
  document.querySelectorAll('.psnc-like').forEach(b=>{b.querySelector('span').textContent=d.likes[b.dataset.product]||0});
  box.innerHTML=d.comments.length?d.comments.map(c=>`<div class="psnc-comment"><b>${c.name}</b> · ${c.product} · ${'★'.repeat(c.rating)}<p>${c.comment}</p></div>`).join(''):'<p style="color:#a1a1aa">Aucun avis publié pour le moment.</p>';
@@ -1345,7 +1345,7 @@ document.addEventListener('click',e=>{
 });
 document.getElementById('psncCommentForm').addEventListener('submit',async e=>{
  e.preventDefault();const f=new FormData(e.target);const msg=document.getElementById('psncCommentMsg');
- if(!CONFIG.apiUrl){msg.textContent='Google Sheets pas encore connecté.';return}
+ if(!CONFIG.apiUrl){msg.textContent='Envoi impossible, réessayez.';return}
  msg.textContent='Envoi…';await send({action:'comment',name:f.get('name'),product:f.get('product'),rating:f.get('rating'),comment:f.get('comment')});
  msg.textContent='Merci ! Avis enregistré, en attente de validation.';e.target.reset();
 });
@@ -2595,7 +2595,7 @@ renderStars();setLanguage(LS('ps_lang','fr'));
 </div>
 <script>
 (function(){
-const API_URL=''; // Rempli automatiquement lors de la connexion Google Sheets
+const API_URL='https://script.google.com/macros/s/AKfycbzSgMuM_5jO3OWYkOh3XoH5qfQCqCNIUMIu1Rqb2EZ2oHWJ28t8vYraF_vSbTza_Sk7Mw/exec'; // Google Sheets connecté
 let pendingUrl='',pendingMessage='';
 const modal=document.getElementById('psOrderModal');
 const nativeOpen=window.open.bind(window);

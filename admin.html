@@ -31,7 +31,7 @@
 </div>
 <script>
 const $=id=>document.getElementById(id);
-$('api').value=localStorage.getItem('ps_api')||'';
+$('api').value=localStorage.getItem('ps_api')||'https://script.google.com/macros/s/AKfycbzSgMuM_5jO3OWYkOh3XoH5qfQCqCNIUMIu1Rqb2EZ2oHWJ28t8vYraF_vSbTza_Sk7Mw/exec';
 function countBy(rows,fn){const m={};rows.forEach(r=>{const k=fn(r)||'Inconnu';m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function table(rows){if(!rows.length)return '<p class="muted">Aucune donnée.</p>';return '<table>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+String(c??'').replace(/[&<>"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]))+'</td>').join('')+'</tr>').join('')+'</table>'}
 let API='',KEY='';
