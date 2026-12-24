@@ -208,11 +208,11 @@ const PRODUCTS=[
 {name:'Jogging Set Noir & Blanc',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'2-PIECE SET',price:24.90,img:'images/jogging-set-black-white.jpg',sizes:['S','M','L','XL'],desc:'Ensemble bicolore noir et blanc, veste zippée à capuche et pantalon assorti.'},
 {name:'Grey Jogging Set',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'TECH FLEECE',price:24.90,img:'images/grey-jogging-set.jpg',sizes:['S','M','L','XL'],desc:'Ensemble jogging gris tech fleece, veste zippée et pantalon assorti.'},
 {name:'Black Jogging Set',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'TECH FLEECE',price:24.90,img:'images/black-jogging-set.jpg',sizes:['S','M','L','XL'],desc:'Ensemble jogging noir tech fleece, sobre, confortable, facile à porter.'},
-{name:'Veste Teddy 2-en-1 Réversible',view:'CÔTÉ TEDDY / CÔTÉ LISSE',cat:'vestes',group:'classique',label:'Classique · Veste',badge:'2-EN-1',price:29.90,img:'asset/teddy.webp',sizes:['S','M','L','XL'],desc:'Teddy fleece ultra doux d’un côté, finition lisse de l’autre : deux looks, une veste.'},
+{name:'Veste Teddy 2-en-1 Réversible',view:'CÔTÉ TEDDY / CÔTÉ LISSE',cat:'vestes',group:'classique',label:'Classique · Veste',badge:'2-EN-1',price:39.90,img:'asset/teddy.webp',sizes:['S','M','L','XL'],desc:'Teddy fleece ultra doux d’un côté, finition lisse de l’autre : deux looks, une veste.'},
 {name:'Hoodie Double Face',view:'AVANT / ARRIÈRE',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'2 LOOKS · 1 HOODIE',price:25.00,img:'asset/double-sided.webp',sizes:['S','M','L','XL','XXL'],desc:'Léger, durable et réversible. Côté uni ou côté imprimé, selon votre humeur.'},
-{name:'Hoodie Vintage Couture — Noir',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:11.90,img:'asset/hoodie-noir.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
-{name:'Hoodie Vintage Couture — Écru',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:11.90,img:'asset/hoodie-ecru.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
-{name:'Hoodie Vintage Couture — Gris',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:11.90,img:'asset/hoodie-gris.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
+{name:'Hoodie Vintage Couture — Noir',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:19.90,img:'asset/hoodie-noir.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
+{name:'Hoodie Vintage Couture — Écru',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:19.90,img:'asset/hoodie-ecru.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
+{name:'Hoodie Vintage Couture — Gris',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:19.90,img:'asset/hoodie-gris.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
 {name:'T-Shirt Crewneck Everyday',view:'AVANT / ARRIÈRE',cat:'tshirts',group:'classique',label:'Classique · T-shirt',badge:'ESSENTIEL',price:8.00,img:'asset/tshirt.webp',sizes:['S','M','L','XL','XXL'],desc:'Le basique de tous les jours, coton texturé, col rond renforcé, prêt à imprimer.'}
 ];
 const fmt=n=>n.toFixed(2).replace('.',',')+' €';
@@ -268,11 +268,11 @@ document.getElementById('commentForm').addEventListener('submit',async e=>{
 
 /* Modeles portes en vrai : photos + likes + prix */
 const LOOK=[
- {img:'asset/m-hoodie-black.webp',name:'Hoodie Vintage Couture — Noir porté',price:11.90},
- {img:'asset/m-hoodie-ecru.webp',name:'Hoodie Vintage Couture — Écru porté',price:11.90},
- {img:'asset/m-hoodie-grey.webp',name:'Hoodie Vintage Couture — Gris porté',price:11.90},
- {img:'asset/m-jacket-teddy.webp',name:'Veste Teddy ICON portée',price:29.90},
- {img:'asset/m-jacket-smooth.webp',name:'Veste Teddy côté lisse portée',price:29.90},
+ {img:'asset/m-hoodie-black.webp',name:'Hoodie Vintage Couture — Noir porté',price:19.90},
+ {img:'asset/m-hoodie-ecru.webp',name:'Hoodie Vintage Couture — Écru porté',price:19.90},
+ {img:'asset/m-hoodie-grey.webp',name:'Hoodie Vintage Couture — Gris porté',price:19.90},
+ {img:'asset/m-jacket-teddy.webp',name:'Veste Teddy ICON portée',price:39.90},
+ {img:'asset/m-jacket-smooth.webp',name:'Veste Teddy côté lisse portée',price:39.90},
  {img:'asset/m-tee.webp',name:'T-Shirt Everyday porté',price:8.00}];
 document.getElementById('lookGrid').innerHTML=LOOK.map(p=>`<article class="card">
  <div class="photo"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="badge">PORTÉ EN VRAI</span></div>
