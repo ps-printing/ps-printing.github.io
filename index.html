@@ -221,9 +221,9 @@ function render(filter='all'){
  const list=PRODUCTS.filter(p=>filter==='all'||p.cat===filter||p.group===filter);
  grid.innerHTML=list.map(p=>`<article class="card">
   <div class="photo"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="badge">${p.badge}</span>
-  <div class="views"><span>${p.view}</span><span>${p.sizes[0]}–${p.sizes[p.sizes.length-1]}</span></div></div>
+  <div class="views"><span>${p.view}</span><span>${String(p.sizes[0]).split(':')[0]}–${String(p.sizes[p.sizes.length-1]).split(':')[0]}</span></div></div>
   <div class="body"><div class="cat">${p.label}</div><div class="name">${p.name}</div><p class="desc">${p.desc}</p>
-  <div class="sizes">${p.sizes.map(s=>`<button class="size ${s==='M'?'active':''}" data-size="${s}">${s}</button>`).join('')}</div>
+  <div class="sizes">${p.sizes.map(x=>{const[z,n]=String(x).split(':');const out=n!==undefined&&Number(n)<=0;return `<button class="size ${z==='M'&&!out?'active':''}" data-size="${z}" data-stock="${n===undefined?'':n}" ${out?'disabled style="opacity:.35;text-decoration:line-through"':''}>${z}${n!==undefined?'<br><small style="font-weight:700">'+(out?'0':n)+' en stock</small>':''}</button>`}).join('')}</div>
   <div class="qty"><span data-i18n="qty">Qty</span><button class="qminus">−</button><b class="qval">1</b><button class="qplus">+</button><span class="total">${fmt(p.price)}</span>${p.stock!==undefined&&p.stock<=5?'<span style="color:#e4161c;font-weight:900">Stock: '+p.stock+'</span>':''}</div>
   <div class="row"><div class="price">${fmt(p.price)}</div>
   <button class="like" data-product="${p.name}">♥ <span>0</span></button>

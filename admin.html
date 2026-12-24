@@ -63,7 +63,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;borde
 <input name="price" required type="number" step="0.01" min="0" placeholder="Prix € *">
 <input name="stock" type="number" min="0" placeholder="Stock disponible">
 <input name="img" placeholder="Photo : images/... ou asset/... ou URL">
-<input name="sizes" placeholder="Tailles : S,M,L,XL">
+<div style="grid-column:1/-1"><b>Stock par taille :</b> <span class="muted">(vide = taille non vendue)</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+<label>S <input name="stock_S" type="number" min="0" style="width:70px" placeholder="0"></label>
+<label>M <input name="stock_M" type="number" min="0" style="width:70px" placeholder="0"></label>
+<label>L <input name="stock_L" type="number" min="0" style="width:70px" placeholder="0"></label>
+<label>XL <input name="stock_XL" type="number" min="0" style="width:70px" placeholder="0"></label>
+<label>XXL <input name="stock_XXL" type="number" min="0" style="width:70px" placeholder="0"></label>
+</div></div><input type="hidden" name="sizes">
 <input name="view" placeholder="Vue : AVANT / ARRIÈRE ou VUE AVANT">
 <select name="status"><option value="published">Publié sur le site</option><option value="draft">Brouillon (caché)</option></select>
 </div>
@@ -163,8 +169,13 @@ window.deleteComment=async id=>{if(confirm('Supprimer ce commentaire ?')){await 
 window.deleteMessage=async id=>{await post({action:'delete_message',id});refresh()};
 window.deleteProduct=async id=>{if(confirm('Supprimer ce produit ?')){await post({action:'delete_product',id});refresh()}};
 window.toggleProduct=async id=>{const p=window._products.find(x=>x.id===id);await post({action:'upsert_product',product:{...p,status:p.status==='published'?'draft':'published'}});refresh()};
-window.editProduct=id=>{const p=window._products.find(x=>x.id===id);const f=$('productForm');Object.keys(p).forEach(k=>{if(f.elements[k])f.elements[k].value=p[k]});f.scrollIntoView({behavior:'smooth'})};
+window.editProduct=id=>{const p=window._products.find(x=>x.id===id);const f=$('productForm');Object.keys(p).forEach(k=>{if(f.elements[k])f.elements[k].value=p[k]});
+['S','M','L','XL','XXL'].forEach(z=>f.elements['stock_'+z].value='');
+String(p.sizes||'').split(',').forEach(part=>{const [z,n]=part.split(':');if(z&&f.elements['stock_'+z.trim()])f.elements['stock_'+z.trim()].value=(n!==undefined?n:'')});
+f.scrollIntoView({behavior:'smooth'})};
 $('productForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const product=Object.fromEntries(f.entries());
+const parts=[];let total=0;['S','M','L','XL','XXL'].forEach(z=>{const v=product['stock_'+z];delete product['stock_'+z];if(v!==''&&v!==undefined&&v!==null){parts.push(z+':'+Number(v));total+=Number(v)}});
+if(parts.length){product.sizes=parts.join(',');product.stock=total}
  $('productMsg').textContent='Enregistrement…';const r=await post({action:'upsert_product',product});
  $('productMsg').textContent=r.ok?'Produit enregistré.':'Erreur.';e.target.reset();refresh()});
 $('messageForm').addEventListener('submit',async e=>{e.preventDefault();const text=new FormData(e.target).get('text');
