@@ -7,36 +7,36 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,900&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#08080a;--card:#121216;--line:rgba(255,255,255,.1);--red:#e4161c;--gold:#d4af37;--muted:#a7a7b3;--green:#22c55e}
-html{scroll-behavior:smooth}body{background:var(--bg);color:#fff;font-family:Manrope,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+:root{--bg:#ffffff;--card:#ffffff;--line:rgba(0,0,0,.1);--red:#e4161c;--gold:#b8860b;--muted:#5f5f6b;--green:#16a34a}
+html{scroll-behavior:smooth}body{background:var(--bg);color:#111114;font-family:Manrope,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .wrap{max-width:1240px;margin:auto;padding:0 20px}
-.topbar{background:#0d0d10;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted)}
-.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+.topbar{background:#111114;color:#d8d8de;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.topbar .wrap{color:#d8d8de;display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
 .topbar b{color:#fff}.topbar .dot{color:var(--green)}
-header{position:sticky;top:0;z-index:50;background:rgba(8,8,10,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
 .logo{display:flex;align-items:center;gap:12px;font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.04em}
 .logo img{height:46px;width:auto}.logo span small{display:block;font-family:Manrope;font-size:.68rem;letter-spacing:.28em;color:var(--gold);font-weight:800}
-.menu{display:flex;gap:26px;font-weight:800;font-size:.94rem}.menu a{color:#d8d8de}.menu a:hover{color:#fff}
+.menu{display:flex;gap:26px;font-weight:800;font-size:.94rem}.menu a{color:#33333c}.menu a:hover{color:#000}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 22px;font-weight:900;border:1px solid transparent;cursor:pointer;transition:.2s}
 .btn:hover{transform:translateY(-2px)}.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(228,22,28,.35)}
-.btn-green{background:var(--green);color:#04150a}.btn-ghost{background:rgba(255,255,255,.06);border-color:var(--line);color:#fff}
-.hero{position:relative;padding:64px 0 54px;background:radial-gradient(circle at 85% 20%,rgba(212,175,55,.16),transparent 42%),radial-gradient(circle at 8% 90%,rgba(228,22,28,.18),transparent 45%),#08080a}
+.btn-green{background:var(--green);color:#04150a}.btn-ghost{background:#fff;border-color:rgba(0,0,0,.18);color:#111}
+.hero{position:relative;padding:64px 0 54px;background:radial-gradient(circle at 85% 20%,rgba(212,175,55,.18),transparent 42%),radial-gradient(circle at 8% 90%,rgba(228,22,28,.1),transparent 45%),#fff8f5}
 .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(212,175,55,.4);color:var(--gold);border-radius:999px;padding:7px 14px;font-size:.74rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
 h1{font-family:Archivo,sans-serif;font-size:clamp(3rem,7vw,5.6rem);line-height:.95;font-weight:900;font-style:italic;text-transform:uppercase;margin:20px 0 16px}
 h1 em{color:var(--red);font-style:italic}
-.hero p.lead{color:#c9c9d1;font-size:1.12rem;max-width:540px}
+.hero p.lead{color:#44444e;font-size:1.12rem;max-width:540px}
 .hero-cta{display:flex;gap:13px;flex-wrap:wrap;margin:28px 0 24px}
 .hero-points{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-weight:700;font-size:.92rem}
-.hero-points b{color:#fff}
+.hero-points b{color:#111}
 .hero-photo{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(212,175,55,.35);box-shadow:0 35px 80px rgba(0,0,0,.65);background:#ececf1}
 .hero-photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover;transition:opacity .3s}
 .hero-tag{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.82);border:1px solid rgba(255,255,255,.16);padding:10px 15px;border-radius:999px;font-weight:900}
 .hero-arrows{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
 .hero-arrows button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.75);color:#fff;font-size:18px;cursor:pointer}
-.trust{border-block:1px solid var(--line);background:#0c0c0f}
+.trust{border-block:1px solid var(--line);background:#fafafa}
 .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:22px;padding-bottom:22px}
 .trust div b{display:block}.trust div span{color:var(--muted);font-size:.9rem}
 section{padding:70px 0}
@@ -45,21 +45,21 @@ section{padding:70px 0}
 h2{font-family:Archivo,sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.02;text-transform:uppercase;font-weight:900;margin-top:8px}
 .sec-head p{color:var(--muted);max-width:520px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.filter{border:1px solid var(--line);background:#141419;color:#fff;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer}
+.filter{border:1px solid rgba(0,0,0,.16);background:#fff;color:#111;border-radius:999px;padding:11px 18px;font-weight:900;cursor:pointer}
 .filter.active{background:var(--red);border-color:var(--red)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:rgba(212,175,55,.45);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card{box-shadow:0 10px 30px rgba(0,0,0,.06)}.card:hover{transform:translateY(-5px);border-color:rgba(228,22,28,.4);box-shadow:0 24px 50px rgba(0,0,0,.14)}
 .photo{position:relative;background:#ececf1}.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .badge{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;padding:7px 12px;border-radius:999px;font-size:.7rem;font-weight:950;letter-spacing:.08em}
 .views{display:flex;justify-content:space-between;background:#f3f3f6;color:#111;padding:9px 15px;font-size:.72rem;font-weight:950;letter-spacing:.16em}
 .body{padding:19px}.cat{color:#ff5960;font-size:.72rem;font-weight:950;letter-spacing:.18em;text-transform:uppercase}
 .name{font-family:Archivo,sans-serif;font-size:1.28rem;font-weight:900;text-transform:uppercase;line-height:1.15;margin:7px 0}
 .desc{color:var(--muted);font-size:.94rem;min-height:44px}
-.sizes{display:flex;gap:8px;margin:16px 0}.size{flex:1;border:1px solid var(--line);background:transparent;color:#fff;border-radius:11px;padding:10px 0;font-weight:900;cursor:pointer}
-.size.active{background:#fff;color:#000}
+.sizes{display:flex;gap:8px;margin:16px 0}.size{flex:1;border:1px solid rgba(0,0,0,.18);background:#fff;color:#111;border-radius:11px;padding:10px 0;font-weight:900;cursor:pointer}
+.size.active{background:#111;color:#fff}
 .row{display:flex;align-items:center;gap:10px}.price{font-family:Archivo,sans-serif;font-size:1.55rem;font-weight:900;white-space:nowrap}
-.like{background:transparent;border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font-weight:900;cursor:pointer}.like.liked{color:#ff6b72;border-color:#ff6b72}
+.like{background:#fff;border:1px solid rgba(0,0,0,.16);color:#111;border-radius:12px;padding:12px;font-weight:900;cursor:pointer}.like.liked{color:#ff6b72;border-color:#ff6b72}
 .order{flex:1;background:var(--green);color:#04150a;border:0;border-radius:14px;padding:14px;font-weight:950;cursor:pointer;font-size:.98rem}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
@@ -67,16 +67,16 @@ h2{font-family:Archivo,sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);line-height
 .step p{color:var(--muted)}
 .reviews{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
 form.review{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px}
-form.review input,form.review select,form.review textarea{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:#0b0b0e;color:#fff;font:inherit}
+form.review input,form.review select,form.review textarea{width:100%;padding:14px;border-radius:13px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#111;font:inherit}
 form.review textarea{min-height:105px;resize:vertical}
-.comment{border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px;background:rgba(255,255,255,.03)}
-.comment p{color:#d5d5dc;margin-top:5px}.muted{color:var(--muted)}
-.contact{background:linear-gradient(135deg,rgba(228,22,28,.22),rgba(212,175,55,.1)),#101014;border:1px solid var(--line);border-radius:28px;padding:38px;display:flex;justify-content:space-between;gap:26px;align-items:center;flex-wrap:wrap}
-footer{border-top:1px solid var(--line);padding:38px 0 95px;color:var(--muted)}
+.comment{border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px;background:#fafafa}
+.comment p{color:#33333c;margin-top:5px}.muted{color:var(--muted)}
+.contact{background:linear-gradient(135deg,rgba(228,22,28,.1),rgba(212,175,55,.14)),#fff;border:1px solid var(--line);border-radius:28px;padding:38px;display:flex;justify-content:space-between;gap:26px;align-items:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;background:#111114}
 .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .mobilebar{display:none}
 @media(max-width:950px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.trust .wrap{grid-template-columns:repeat(2,1fr)}.menu{display:none}.reviews{grid-template-columns:1fr}}
-@media(max-width:620px){.grid,.steps{grid-template-columns:1fr}.hero{padding-top:42px}section{padding:52px 0}.desc{min-height:0}.topbar .wrap{justify-content:center;text-align:center}
+@media(max-width:620px){.grid,.steps{grid-template-columns:1fr}.hero{padding-top:42px}section{padding:52px 0}.desc{min-height:0}.topbar .wrap{color:#d8d8de;justify-content:center;text-align:center}
 .mobilebar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}
 .mobilebar a{text-align:center;padding:15px;border-radius:16px;font-weight:950}.mobilebar .wa{background:var(--green);color:#04150a}.mobilebar .call{background:#fff;color:#000}}
 </style></head>
@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:var(--muted)}
 <div class="topbar"><div class="wrap"><span><span class="dot">●</span> <b>Nouvelle collection disponible</b> · Fast delivery</span><span>WhatsApp <b>07 51 39 20 75</b> · Appel <b>07 80 78 45 34</b></span></div></div>
 <header><div class="wrap nav">
 <a class="logo" href="#top"><img src="asset/logo.png" alt="PS Printing"><span>PS COLLECTIONS<small>BY PS PRINTING</small></span></a>
-<nav class="menu"><a href="#collection">Collection</a><a href="#commander">Commander</a><a href="#avis">Avis</a><a href="#contact">Contact</a></nav>
+<nav class="menu"><a href="#collection">Collection</a><a href="#lookbook">Portés en vrai</a><a href="#commander">Commander</a><a href="#avis">Avis</a><a href="#contact">Contact</a></nav>
 <button class="btn btn-green" data-order-generic>Commander sur WhatsApp</button>
 </div></header>
 
@@ -125,7 +125,14 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:var(--muted)}
 <div class="grid" id="grid"></div>
 </div></section>
 
-<section id="commander" style="background:#0c0c0f;border-block:1px solid var(--line)"><div class="wrap">
+
+<section id="lookbook" style="background:#fff"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Portés en vrai</div><h2>Nos modèles</h2></div>
+<p>Les vêtements portés par nos modèles. Likez vos préférés, voyez le prix, commandez directement.</p></div>
+<div class="grid" id="lookGrid"></div>
+</div></section>
+
+<section id="commander" style="background:#fafafa;border-block:1px solid var(--line)"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">Simple et rapide</div><h2>Comment commander</h2></div></div>
 <div class="steps">
 <div class="step"><i>1</i><h3>Choisissez</h3><p>Le modèle et la taille S, M, L, XL ou XXL selon l’article.</p></div>
@@ -188,18 +195,18 @@ const q=new URLSearchParams(location.search);
 send({action:'visit',referrer:document.referrer,utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',language:navigator.language,screen:screen.width+'x'+screen.height,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone});
 
 const PRODUCTS=[
-{name:'White “Los Angeles” Hoodie',cat:'hoodies',group:'nouveau',label:'Nouvelle collection · Hoodie',badge:'NEW ARRIVAL',price:13.90,img:'images/white-los-angeles-hoodie.jpg',sizes:['S','M','L','XL'],desc:'Hoodie blanc, petit logo Los Angeles devant, inscription sur la capuche au dos.'},
-{name:'Black Hoodie',cat:'hoodies',group:'nouveau',label:'Nouvelle collection · Hoodie',badge:'BEST SELLER',price:13.90,img:'images/black-hoodie.jpg',sizes:['S','M','L','XL'],desc:'Hoodie noir au style affirmé, vue avant et arrière, parfait en streetwear.'},
-{name:'Puffer Varsity Jacket',cat:'vestes',group:'nouveau',label:'Nouvelle collection · Veste',badge:'LIMITED DROP',price:24.90,img:'images/puffer-varsity-jacket.jpg',sizes:['S','M','L','XL'],desc:'Veste puffer varsity noire “BLACK”, chaude et imposante, finitions rayées.'},
-{name:'Jogging Set Noir & Blanc',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'2-PIECE SET',price:24.90,img:'images/jogging-set-black-white.jpg',sizes:['S','M','L','XL'],desc:'Ensemble bicolore noir et blanc, veste zippée à capuche et pantalon assorti.'},
-{name:'Grey Jogging Set',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'TECH FLEECE',price:24.90,img:'images/grey-jogging-set.jpg',sizes:['S','M','L','XL'],desc:'Ensemble jogging gris tech fleece, veste zippée et pantalon assorti.'},
-{name:'Black Jogging Set',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'TECH FLEECE',price:24.90,img:'images/black-jogging-set.jpg',sizes:['S','M','L','XL'],desc:'Ensemble jogging noir tech fleece, sobre, confortable, facile à porter.'},
-{name:'Veste Teddy 2-en-1 Réversible',cat:'vestes',group:'classique',label:'Classique · Veste',badge:'2-EN-1',price:29.90,img:'asset/teddy.webp',sizes:['S','M','L','XL','XXL'],desc:'Teddy fleece ultra doux d’un côté, finition lisse de l’autre : deux looks, une veste.'},
-{name:'Hoodie Double Face',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'2 LOOKS · 1 HOODIE',price:25.00,img:'asset/double-sided.webp',sizes:['S','M','L','XL','XXL'],desc:'Léger, durable et réversible. Côté uni ou côté imprimé, selon votre humeur.'},
-{name:'Hoodie Vintage Couture — Noir',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:11.90,img:'asset/hoodie-noir.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
-{name:'Hoodie Vintage Couture — Écru',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:11.90,img:'asset/hoodie-ecru.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
-{name:'Hoodie Vintage Couture — Gris',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:11.90,img:'asset/hoodie-gris.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
-{name:'T-Shirt Crewneck Everyday',cat:'tshirts',group:'classique',label:'Classique · T-shirt',badge:'ESSENTIEL',price:8.00,img:'asset/tshirt.webp',sizes:['S','M','L','XL','XXL'],desc:'Le basique de tous les jours, coton texturé, col rond renforcé, prêt à imprimer.'}
+{name:'White “Los Angeles” Hoodie',view:'AVANT / ARRIÈRE',cat:'hoodies',group:'nouveau',label:'Nouvelle collection · Hoodie',badge:'NEW ARRIVAL',price:13.90,img:'images/white-los-angeles-hoodie.jpg',sizes:['S','M','L','XL'],desc:'Hoodie blanc, petit logo Los Angeles devant, inscription sur la capuche au dos.'},
+{name:'Black Hoodie',view:'AVANT / ARRIÈRE',cat:'hoodies',group:'nouveau',label:'Nouvelle collection · Hoodie',badge:'BEST SELLER',price:13.90,img:'images/black-hoodie.jpg',sizes:['S','M','L','XL'],desc:'Hoodie noir au style affirmé, vue avant et arrière, parfait en streetwear.'},
+{name:'Puffer Varsity Jacket',view:'AVANT / ARRIÈRE',cat:'vestes',group:'nouveau',label:'Nouvelle collection · Veste',badge:'LIMITED DROP',price:24.90,img:'images/puffer-varsity-jacket.jpg',sizes:['S','M','L','XL'],desc:'Veste puffer varsity noire “BLACK”, chaude et imposante, finitions rayées.'},
+{name:'Jogging Set Noir & Blanc',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'2-PIECE SET',price:24.90,img:'images/jogging-set-black-white.jpg',sizes:['S','M','L','XL'],desc:'Ensemble bicolore noir et blanc, veste zippée à capuche et pantalon assorti.'},
+{name:'Grey Jogging Set',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'TECH FLEECE',price:24.90,img:'images/grey-jogging-set.jpg',sizes:['S','M','L','XL'],desc:'Ensemble jogging gris tech fleece, veste zippée et pantalon assorti.'},
+{name:'Black Jogging Set',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'TECH FLEECE',price:24.90,img:'images/black-jogging-set.jpg',sizes:['S','M','L','XL'],desc:'Ensemble jogging noir tech fleece, sobre, confortable, facile à porter.'},
+{name:'Veste Teddy 2-en-1 Réversible',view:'CÔTÉ TEDDY / CÔTÉ LISSE',cat:'vestes',group:'classique',label:'Classique · Veste',badge:'2-EN-1',price:29.90,img:'asset/teddy.webp',sizes:['S','M','L','XL'],desc:'Teddy fleece ultra doux d’un côté, finition lisse de l’autre : deux looks, une veste.'},
+{name:'Hoodie Double Face',view:'AVANT / ARRIÈRE',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'2 LOOKS · 1 HOODIE',price:25.00,img:'asset/double-sided.webp',sizes:['S','M','L','XL','XXL'],desc:'Léger, durable et réversible. Côté uni ou côté imprimé, selon votre humeur.'},
+{name:'Hoodie Vintage Couture — Noir',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:11.90,img:'asset/hoodie-noir.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
+{name:'Hoodie Vintage Couture — Écru',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:11.90,img:'asset/hoodie-ecru.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
+{name:'Hoodie Vintage Couture — Gris',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:11.90,img:'asset/hoodie-gris.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
+{name:'T-Shirt Crewneck Everyday',view:'AVANT / ARRIÈRE',cat:'tshirts',group:'classique',label:'Classique · T-shirt',badge:'ESSENTIEL',price:8.00,img:'asset/tshirt.webp',sizes:['S','M','L','XL','XXL'],desc:'Le basique de tous les jours, coton texturé, col rond renforcé, prêt à imprimer.'}
 ];
 const fmt=n=>n.toFixed(2).replace('.',',')+' €';
 const grid=document.getElementById('grid');
@@ -207,7 +214,7 @@ function render(filter='all'){
  const list=PRODUCTS.filter(p=>filter==='all'||p.cat===filter||p.group===filter);
  grid.innerHTML=list.map(p=>`<article class="card">
   <div class="photo"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="badge">${p.badge}</span>
-  <div class="views"><span>AVANT</span><span>ARRIÈRE</span></div></div>
+  <div class="views"><span>${p.view}</span><span>${p.sizes[0]}–${p.sizes[p.sizes.length-1]}</span></div></div>
   <div class="body"><div class="cat">${p.label}</div><div class="name">${p.name}</div><p class="desc">${p.desc}</p>
   <div class="sizes">${p.sizes.map(s=>`<button class="size ${s==='M'?'active':''}" data-size="${s}">${s}</button>`).join('')}</div>
   <div class="row"><div class="price">${fmt(p.price)}</div>
@@ -241,6 +248,22 @@ document.getElementById('commentForm').addEventListener('submit',async e=>{
  msg.textContent='Merci ! Avis enregistré, en attente de validation.';e.target.reset();
 });
 
+
+/* Modeles portes en vrai : photos + likes + prix */
+const LOOK=[
+ {img:'asset/m-hoodie-black.webp',name:'Hoodie Vintage Couture — Noir porté',price:11.90},
+ {img:'asset/m-hoodie-ecru.webp',name:'Hoodie Vintage Couture — Écru porté',price:11.90},
+ {img:'asset/m-hoodie-grey.webp',name:'Hoodie Vintage Couture — Gris porté',price:11.90},
+ {img:'asset/m-jacket-teddy.webp',name:'Veste Teddy ICON portée',price:29.90},
+ {img:'asset/m-jacket-smooth.webp',name:'Veste Teddy côté lisse portée',price:29.90},
+ {img:'asset/m-tee.webp',name:'T-Shirt Everyday porté',price:8.00}];
+document.getElementById('lookGrid').innerHTML=LOOK.map(p=>`<article class="card">
+ <div class="photo"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="badge">PORTÉ EN VRAI</span></div>
+ <div class="body"><div class="cat">Modèle PS Collections</div><div class="name">${p.name}</div>
+ <div class="row" style="margin-top:14px"><div class="price">${fmt(p.price)}</div>
+ <button class="like" data-product="Lookbook - ${p.name}">♥ <span>0</span></button>
+ <button class="order" data-order-look="${p.name}" data-price="${fmt(p.price)}">Commander</button></div></div></article>`).join('');
+
 /* Hero */
 const hero=PRODUCTS.slice(0,6);let hi=0;
 function showHero(){const img=document.getElementById('heroImg');img.style.opacity=.2;setTimeout(()=>{img.src=hero[hi].img;img.alt=hero[hi].name;document.getElementById('heroTag').textContent=hero[hi].name+' — '+fmt(hero[hi].price);img.style.opacity=1},160)}
@@ -265,6 +288,8 @@ document.addEventListener('click',e=>{
  if(b){const card=b.closest('.card');const p=PRODUCTS.find(x=>x.name===b.dataset.order);
   openOrder(p.name,card.querySelector('.size.active').dataset.size,fmt(p.price));
   send({action:'lead',product:p.name,size:card.querySelector('.size.active').dataset.size,price:fmt(p.price),channel:'WhatsApp'});return}
+ const look=e.target.closest('[data-order-look]');
+ if(look){openOrder(look.dataset.orderLook,'M',look.dataset.price);send({action:'lead',product:look.dataset.orderLook,size:'M',price:look.dataset.price,channel:'WhatsApp'});return}
  if(e.target.closest('[data-order-generic]'))openOrder('Commande / question PS Collections','','');
 });
 document.getElementById('oCancel').onclick=()=>modal.style.display='none';

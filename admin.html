@@ -26,6 +26,14 @@
 <div class="cols"><div class="card"><h2>Produits les plus cliqués</h2><div id="products"></div></div>
 <div class="card"><h2>Sources de trafic</h2><div id="sources"></div></div></div>
 <div class="card"><h2>Commandes WhatsApp — validation</h2><p class="muted">Chaque commande envoyée depuis le site arrive ici avec nom, numéro et ville. Changez le statut puis cliquez Enregistrer.</p><div id="orders"></div></div>
+<div class="cols"><div class="card"><h2>Villes de livraison (commandes)</h2><div id="cities"></div></div>
+<div class="card"><h2>Plateformes / sources</h2><div id="platforms"></div></div></div>
+<div class="cols"><div class="card"><h2>Visites par jour</h2><div id="days"></div></div>
+<div class="card"><h2>Produits les plus likés</h2><div id="liked"></div></div></div>
+<div class="card"><h2>Derniers clics commande (leads)</h2><div id="leadsTable"></div></div>
+<div class="card"><h2>Tous les commentaires</h2><div id="allComments"></div></div>
+<div class="card"><h2>Ventes enregistrées (feuille Sales)</h2><div id="salesTable"></div></div>
+<div class="card"><h2>Exporter</h2><p class="muted">Téléchargez toutes les commandes WhatsApp en CSV pour Excel.</p><button id="exportOrders">Exporter les commandes CSV</button></div>
 <div class="card"><h2>Commentaires à modérer</h2><div id="comments"></div></div>
 <div class="card"><h2>Dernières visites</h2><div id="visits"></div></div>
 </div>
@@ -68,7 +76,17 @@ async function load(){
  $('kOrderUnpaid').textContent=orders.filter(o=>['En attente','Non payé','Confirmée'].includes(o.status)).reduce((a,o)=>a+amt(o),0).toFixed(2)+' €';
  const statuses=['En attente','Payé','Non payé','Confirmée','En préparation','Expédiée','Livrée','Annulée'];
  $('orders').innerHTML=orders.length?orders.map(o=>'<div style="border-bottom:1px solid #2a2a30;padding:14px 0"><b>'+esc(o.order_id)+'</b> · '+new Date(o.timestamp).toLocaleString('fr-FR')+'<br><b>'+esc(o.name)+'</b> · '+esc(o.phone)+' · Ville : <b>'+esc(o.city)+'</b>'+(o.amount_eur?' · <b>'+esc(o.amount_eur)+' €</b>':'')+'<p class="muted" style="white-space:pre-wrap">'+esc(o.message)+'</p><div style="display:flex;gap:10px;flex-wrap:wrap"><select style="padding:12px;border-radius:12px;background:#0f0f12;color:#fff;border:1px solid #333">'+statuses.map(st=>'<option '+(st===o.status?'selected':'')+'>'+st+'</option>').join('')+'</select><button onclick="setOrderStatus(\''+esc(o.order_id)+'\',this)">Enregistrer le statut</button><a href="https://wa.me/'+String(o.phone).replace(/\D/g,'').replace(/^0/,'33')+'" target="_blank" style="align-self:center;color:#25d366;font-weight:900">Contacter sur WhatsApp</a></div></div>').join(''):'<p class="muted">Aucune commande enregistrée pour le moment.</p>';
+
+ $('cities').innerHTML=table(countBy(orders,o=>o.city));
+ $('platforms').innerHTML=table(countBy(d.visits,v=>v.utm_source||(v.referrer?new URL(v.referrer).hostname:'Direct / inconnu')));
+ $('days').innerHTML=table(countBy(d.visits,v=>new Date(v.timestamp).toLocaleDateString('fr-FR')));
+ $('liked').innerHTML=table(countBy(d.likes,l=>l.product));
+ $('leadsTable').innerHTML=table(d.leads.slice(-30).reverse().map(l=>[new Date(l.timestamp).toLocaleString('fr-FR'),l.product,l.size,l.price,l.channel,l.device]));
+ $('allComments').innerHTML=table(d.comments.map(c=>[new Date(c.timestamp).toLocaleString('fr-FR'),c.name,c.product,c.rating+'/5',c.comment,c.status]));
+ $('salesTable').innerHTML=d.sales.length?table(d.sales.slice(-50).reverse().map(x=>[x.date,x.order_id,x.product,x.size,x.quantity,x.amount_eur+' €',x.status,x.city])):'<p class="muted">Aucune vente manuelle. Les commandes WhatsApp validées Payé comptent dans les KPI ci-dessus.</p>';
+ window._orders=orders;
  $('visits').innerHTML=table(d.visits.slice(-30).reverse().map(v=>[new Date(v.timestamp).toLocaleString('fr-FR'),v.device,v.browser,v.os,v.utm_source||v.referrer||'Direct',v.language]));
 }
 $('load').onclick=load;
+$('exportOrders').onclick=()=>{const rows=window._orders||[];const head=['timestamp','order_id','name','phone','city','message','amount_eur','status'];const csv=[head.join(';')].concat(rows.map(o=>head.map(h=>'"'+String(o[h]??'').replace(/"/g,'""')+'"').join(';'))).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='commandes-ps-collections.csv';a.click()};
 </script></body></html>
