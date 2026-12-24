@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 .langs{display:flex;gap:6px}.langs button{border:1px solid rgba(0,0,0,.16);background:#fff;border-radius:999px;padding:8px 12px;font-weight:900;cursor:pointer}.langs button.active{background:#111;color:#fff}
 .hero-photo img{position:absolute;inset:0;height:100%}.hero-photo{aspect-ratio:4/3.4}
 .photo img,.hero-photo img{pointer-events:none;user-select:none}
-</style></head>
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}.lightbox.open{display:flex}.lightbox img{max-width:96vw;max-height:90vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}.lightbox .x{position:absolute;top:16px;right:20px;color:#fff;font-size:34px;background:none;border:none;cursor:pointer;line-height:1}.card img,.look img{cursor:zoom-in}</style></head>
 <body>
 <div class="topbar"><div class="wrap"><span><span class="dot">●</span> <b><span data-i18n="top1">New collection available</span></b> · Fast delivery</span><span>WhatsApp <b>07 51 39 20 75</b> · Appel <b>07 80 78 45 34</b></span></div></div>
 <div id="announce" style="display:none;background:#e4161c;color:#fff;text-align:center;font-weight:900;padding:11px 16px"></div>
@@ -348,5 +348,8 @@ function applyLang(lang){LANG=lang;localStorage.setItem('ps_lang',lang);document
  document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));}
 document.getElementById('langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)applyLang(b.dataset.lang)});
 applyLang(LANG);
-</script>
-</body></html>
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden'}
+function closeLightbox(e){if(e&&e.target.id==='lightboxImg')return;document.getElementById('lightbox').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('click',e=>{const img=e.target.closest('.card img,.look img');if(img)openLightbox(img.src)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});</script>
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)"><button class="x" aria-label="Close">×</button><img id="lightboxImg" alt=""></div></body></html>
