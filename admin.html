@@ -91,6 +91,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;borde
 <div class="cols"><div class="card"><h2>Visites par jour</h2><div id="days"></div></div>
 <div class="card"><h2>Sources de trafic</h2><div id="sources"></div></div></div>
 <div class="card"><h2>Commentaires (publiés automatiquement — vous pouvez supprimer)</h2><div id="comments"></div></div>
+<div class="card"><h2>❤️ Derniers likes — qui a liké, quoi, quand</h2><div id="likesTable"></div></div>
 <div class="card"><h2>Derniers clics commande</h2><div id="leadsTable"></div></div>
 <div class="card"><h2>Ventes enregistrées</h2><div id="salesTable"></div></div>
 <div class="card"><h2>Dernières visites</h2><div id="visits"></div></div>
@@ -154,6 +155,7 @@ function render(d){
  bars('devices',countBy(d.visits,v=>v.device||'Inconnu'));
  bars('clicked',countBy(d.leads,l=>l.product).slice(0,8));
  bars('liked',countBy(d.likes,l=>l.product).slice(0,8));
+ $('likesTable').innerHTML=(d.likes||[]).length?table([...d.likes].slice(-20).reverse().map(l=>['❤️ '+l.product,String(l.timestamp||'').replace('T',' ').slice(0,16),l.device||'',l.browser||''])):'<p class="muted">Aucun like pour le moment.</p>';
  bars('cities',countBy(orders,o=>o.city));
  bars('platforms',countBy(d.visits,v=>v.utm_source||(v.referrer?(()=>{try{return new URL(v.referrer).hostname}catch(e){return v.referrer}})():'Direct / inconnu')));
  bars('days',countBy(d.visits,v=>new Date(v.timestamp).toLocaleDateString('fr-FR')).slice(0,7));
