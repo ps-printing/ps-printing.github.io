@@ -1,0 +1,58 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS PRINTING — Admin privé</title>
+<style>body{margin:0;background:#0b0b0d;color:#fff;font-family:system-ui,Arial,sans-serif}.wrap{max-width:1180px;margin:auto;padding:24px 18px 60px}h1{margin:8px 0}.muted{color:#b9b9c2}.card{background:#151518;border:1px solid #2a2a30;border-radius:18px;padding:18px;margin:16px 0}input{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#0f0f12;color:#fff;margin:6px 0 12px}button{background:#e51d25;color:#fff;border:0;padding:13px 18px;border-radius:12px;font-weight:900;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.kpi{font-size:34px;font-weight:950}.label{color:#b9b9c2}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;border-bottom:1px solid #2a2a30;text-align:left;vertical-align:top}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}</style></head>
+<body><div class="wrap">
+<div style="color:#ff4b52;font-weight:900;letter-spacing:.18em">PS PRINTING</div><h1>Admin privé</h1>
+<p class="muted">Visites, clics commande WhatsApp, likes, commentaires et ventes confirmées depuis Google Sheets. La ville et la plateforme d’acquisition détaillées sont dans Google Analytics 4.</p>
+<div class="card"><label>URL Apps Script (/exec)</label><input id="api" placeholder="https://script.google.com/macros/s/.../exec">
+<label>Clé admin (jamais publiée dans le code)</label><input id="key" type="password" autocomplete="current-password">
+<button id="load">Charger les données</button> <span id="msg" class="muted"></span></div>
+<div class="grid">
+<div class="card"><div class="kpi" id="kVisits">–</div><div class="label">Visites enregistrées</div></div>
+<div class="card"><div class="kpi" id="kToday">–</div><div class="label">Visites aujourd’hui</div></div>
+<div class="card"><div class="kpi" id="kLeads">–</div><div class="label">Clics commande</div></div>
+<div class="card"><div class="kpi" id="kSales">–</div><div class="label">Ventes confirmées (€)</div></div>
+<div class="card"><div class="kpi" id="kLikes">–</div><div class="label">Likes</div></div>
+<div class="card"><div class="kpi" id="kComments">–</div><div class="label">Commentaires</div></div>
+<div class="card"><div class="kpi" id="kPending">–</div><div class="label">À modérer</div></div>
+<div class="card"><div class="kpi" id="kConv">–</div><div class="label">Conversion clic / visite</div></div>
+</div>
+<div class="cols"><div class="card"><h2>Visites par heure</h2><div id="hours"></div></div>
+<div class="card"><h2>Appareils / navigateurs</h2><div id="devices"></div></div></div>
+<div class="cols"><div class="card"><h2>Produits les plus cliqués</h2><div id="products"></div></div>
+<div class="card"><h2>Sources de trafic</h2><div id="sources"></div></div></div>
+<div class="card"><h2>Commentaires à modérer</h2><div id="comments"></div></div>
+<div class="card"><h2>Dernières visites</h2><div id="visits"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('api').value=localStorage.getItem('ps_api')||'';
+function countBy(rows,fn){const m={};rows.forEach(r=>{const k=fn(r)||'Inconnu';m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function table(rows){if(!rows.length)return '<p class="muted">Aucune donnée.</p>';return '<table>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+String(c??'').replace(/[&<>"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]))+'</td>').join('')+'</tr>').join('')+'</table>'}
+let API='',KEY='';
+async function moderate(id,status){await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'approve_comment',id,status,key:KEY})});load()}
+window.moderate=moderate;
+async function load(){
+ API=$('api').value.trim();KEY=$('key').value;localStorage.setItem('ps_api',API);
+ if(!API||!KEY){$('msg').textContent='Entrez l’URL et la clé.';return}
+ $('msg').textContent='Chargement…';
+ const res=await fetch(API+'?action=admin&key='+encodeURIComponent(KEY));const d=await res.json();
+ if(!d.ok){$('msg').textContent='Clé refusée ou API non déployée.';return}
+ $('msg').textContent='Données à jour.';
+ const today=new Date().toDateString();
+ $('kVisits').textContent=d.visits.length;
+ $('kToday').textContent=d.visits.filter(v=>new Date(v.timestamp).toDateString()===today).length;
+ $('kLeads').textContent=d.leads.length;$('kLikes').textContent=d.likes.length;
+ $('kComments').textContent=d.comments.length;$('kPending').textContent=d.comments.filter(c=>c.status==='pending').length;
+ $('kSales').textContent=d.sales.filter(s=>String(s.status).toLowerCase().includes('confirm')||String(s.status).toLowerCase().includes('pay')).reduce((a,s)=>a+(Number(String(s.amount_eur).replace(',','.'))||0),0).toFixed(2)+' €';
+ $('kConv').textContent=d.visits.length?Math.round(d.leads.length/d.visits.length*100)+'%':'–';
+ $('hours').innerHTML=table(countBy(d.visits,v=>new Date(v.timestamp).getHours()+'h'));
+ $('devices').innerHTML=table(countBy(d.visits,v=>(v.device||'')+' · '+(v.browser||'')+' · '+(v.os||'')));
+ $('products').innerHTML=table(countBy(d.leads,l=>l.product+' — '+l.size));
+ $('sources').innerHTML=table(countBy(d.visits,v=>v.utm_source||v.referrer||'Direct'));
+ const pending=d.comments.filter(c=>c.status==='pending');
+ $('comments').innerHTML=pending.length?pending.map(c=>'<div style="border-bottom:1px solid #2a2a30;padding:12px 0"><b>'+c.name+'</b> · '+c.product+' · '+c.rating+'/5<p>'+c.comment+'</p><button onclick="moderate(\''+c.id+'\',\'approved\')">Approuver</button> <button style="background:#333" onclick="moderate(\''+c.id+'\',\'rejected\')">Refuser</button></div>').join(''):'<p class="muted">Rien à modérer.</p>';
+ $('visits').innerHTML=table(d.visits.slice(-30).reverse().map(v=>[new Date(v.timestamp).toLocaleString('fr-FR'),v.device,v.browser,v.os,v.utm_source||v.referrer||'Direct',v.language]));
+}
+$('load').onclick=load;
+</script></body></html>
