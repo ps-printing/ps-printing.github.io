@@ -10,7 +10,7 @@ const SHEETS = {
   Likes: ['timestamp','product','session_id','device','browser'],
   Comments: ['timestamp','id','name','product','rating','comment','status','session_id'],
   Sales: ['date','order_id','product','size','quantity','amount_eur','channel','status','city','notes'],
-  Orders: ['timestamp','order_id','name','phone','city','message','amount_eur','status','channel','page','session_id','updated_at'],
+  Orders: ['timestamp','order_id','name','phone','city','message','amount_eur','status','channel','page','session_id','updated_at','paid_eur'],
   Products: ['id','name','cat','group','label','badge','price','img','sizes','desc','view','stock','status','sort'],
   Messages: ['timestamp','id','text','status']
 };
@@ -28,7 +28,7 @@ function setup() {
     sh.setFrozenRows(1);
   });
   const props = PropertiesService.getScriptProperties();
-  props.setProperty('ADMIN_KEY', 'CHANGEZ-CETTE-CLE');
+  if (!props.getProperty('ADMIN_KEY')) props.setProperty('ADMIN_KEY', 'CHANGEZ-CETTE-CLE');
   props.setProperty('SHEET_ID', ss.getId());
   const p = ss.getSheetByName('Products');
   if (p.getLastRow() < 2) SEED_PRODUCTS.forEach(r => p.appendRow(r));
@@ -76,6 +76,17 @@ function handle_(data) {
       const orderId = clean_(data.order_id,60) || Utilities.getUuid();
       sheet_('Orders').appendRow([now,orderId,clean_(data.name,100),clean_(data.phone,40),clean_(data.city,100),clean_(data.message,2000),clean_(data.amount_eur,30),'En attente',clean_(data.channel,50)||'WhatsApp',clean_(data.page,300),clean_(data.session_id,80),now]);
       return json_({ok:true,order_id:orderId,status:'En attente'});
+    } else if (data.action === 'update_order') {
+      if (!isAdmin_(data.key)) return json_({ok:false,error:'unauthorized'});
+      const allowed2 = ['En attente','Payé','Non payé','Confirmée','En préparation','Expédiée','Livrée','Annulée'];
+      const sh2 = sheet_('Orders'); const values2 = sh2.getDataRange().getValues();
+      for (let i=1;i<values2.length;i++) if (String(values2[i][1]) === String(data.order_id)) {
+        if (allowed2.includes(data.status)) sh2.getRange(i+1,8).setValue(data.status);
+        if (data.amount_eur !== undefined && data.amount_eur !== '') sh2.getRange(i+1,7).setValue(Number(String(data.amount_eur).replace(',','.'))||0);
+        if (data.paid_eur !== undefined && data.paid_eur !== '') sh2.getRange(i+1,13).setValue(Number(String(data.paid_eur).replace(',','.'))||0);
+        sh2.getRange(i+1,12).setValue(now); return json_({ok:true});
+      }
+      return json_({ok:false,error:'not_found'});
     } else if (data.action === 'update_order_status') {
       if (!isAdmin_(data.key)) return json_({ok:false,error:'unauthorized'});
       const allowed = ['En attente','Payé','Non payé','Confirmée','En préparation','Expédiée','Livrée','Annulée'];
