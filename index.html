@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
 .logo{display:flex;align-items:center;gap:12px;font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.04em}
-.logo img{height:46px;width:auto}.logo span small{display:block;font-family:Manrope;font-size:.68rem;letter-spacing:.28em;color:var(--gold);font-weight:800}
+.logo img{height:52px;width:auto;background:#000;border-radius:14px;padding:6px 10px}.logo span small{display:block;font-family:Manrope;font-size:.68rem;letter-spacing:.28em;color:var(--gold);font-weight:800}
 .menu{display:flex;gap:26px;font-weight:800;font-size:.94rem}.menu a{color:#33333c}.menu a:hover{color:#000}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 22px;font-weight:900;border:1px solid transparent;cursor:pointer;transition:.2s}
 .btn:hover{transform:translateY(-2px)}.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(228,22,28,.35)}
@@ -50,7 +50,7 @@ h2{font-family:Archivo,sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);line-height
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.25s}
 .card{box-shadow:0 10px 30px rgba(0,0,0,.06)}.card:hover{transform:translateY(-5px);border-color:rgba(228,22,28,.4);box-shadow:0 24px 50px rgba(0,0,0,.14)}
-.photo{position:relative;background:#ececf1}.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo{position:relative;background:#ececf1}.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center top}
 .badge{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;padding:7px 12px;border-radius:999px;font-size:.7rem;font-weight:950;letter-spacing:.08em}
 .views{display:flex;justify-content:space-between;background:#f3f3f6;color:#111;padding:9px 15px;font-size:.72rem;font-weight:950;letter-spacing:.16em}
 .body{padding:19px}.cat{color:#ff5960;font-size:.72rem;font-weight:950;letter-spacing:.18em;text-transform:uppercase}
@@ -79,26 +79,33 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 @media(max-width:620px){.grid,.steps{grid-template-columns:1fr}.hero{padding-top:42px}section{padding:52px 0}.desc{min-height:0}.topbar .wrap{color:#d8d8de;justify-content:center;text-align:center}
 .mobilebar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}
 .mobilebar a{text-align:center;padding:15px;border-radius:16px;font-weight:950}.mobilebar .wa{background:var(--green);color:#04150a}.mobilebar .call{background:#fff;color:#000}}
+#lookGrid .photo img{aspect-ratio:4/4.6;object-position:center top}
+.qty{display:flex;align-items:center;gap:8px;margin:0 0 14px}.qty button{width:38px;height:38px;border-radius:11px;border:1px solid rgba(0,0,0,.18);background:#fff;font-weight:950;cursor:pointer}.qty b{min-width:28px;text-align:center}.total{font-weight:950;color:var(--red)}
+.langs{display:flex;gap:6px}.langs button{border:1px solid rgba(0,0,0,.16);background:#fff;border-radius:999px;padding:8px 12px;font-weight:900;cursor:pointer}.langs button.active{background:#111;color:#fff}
+.hero-photo img{position:absolute;inset:0;height:100%}.hero-photo{aspect-ratio:4/3.4}
+.photo img,.hero-photo img{pointer-events:none;user-select:none}
 </style></head>
 <body>
-<div class="topbar"><div class="wrap"><span><span class="dot">●</span> <b>Nouvelle collection disponible</b> · Fast delivery</span><span>WhatsApp <b>07 51 39 20 75</b> · Appel <b>07 80 78 45 34</b></span></div></div>
+<div class="topbar"><div class="wrap"><span><span class="dot">●</span> <b><span data-i18n="top1">New collection available</span></b> · Fast delivery</span><span>WhatsApp <b>07 51 39 20 75</b> · Appel <b>07 80 78 45 34</b></span></div></div>
+<div id="announce" style="display:none;background:#e4161c;color:#fff;text-align:center;font-weight:900;padding:11px 16px"></div>
 <header><div class="wrap nav">
 <a class="logo" href="#top"><img src="asset/logo.png" alt="PS Printing"><span>PS COLLECTIONS<small>BY PS PRINTING</small></span></a>
-<nav class="menu"><a href="#collection">Collection</a><a href="#lookbook">Portés en vrai</a><a href="#commander">Commander</a><a href="#avis">Avis</a><a href="#contact">Contact</a></nav>
-<button class="btn btn-green" data-order-generic>Commander sur WhatsApp</button>
+<nav class="menu"><a href="#collection" data-i18n="navCollection">Collection</a><a href="#lookbook" data-i18n="navModels">Worn in real life</a><a href="#commander" data-i18n="navOrder">Order</a><a href="#avis" data-i18n="navReviews">Reviews</a><a href="#contact">Contact</a></nav>
+<div class="langs" id="langs"><button data-lang="en" class="active">EN</button><button data-lang="fr">FR</button><button data-lang="ta">தமிழ்</button></div>
+<button class="btn btn-green" data-order-generic data-i18n="orderWa">Order on WhatsApp</button>
 </div></header>
 
 <main id="top">
 <div class="hero"><div class="wrap hero-grid">
 <div>
-<span class="eyebrow">Nouvelle collection · Hiver 2026</span>
+<span class="eyebrow"><span data-i18n="heroEyebrow">New collection · Winter 2026</span></span>
 <h1>PS<br><em>Collections</em></h1>
-<p class="lead">Hoodies, vestes et ensembles jogging premium. Des photos nettes, des prix clairs, des tailles simples — et une commande directe sur WhatsApp.</p>
-<div class="hero-cta"><a class="btn btn-red" href="#collection">Voir la collection ↓</a><a class="btn btn-ghost" href="tel:+33780784534">Appeler : 07 80 78 45 34</a></div>
+<p class="lead"><span data-i18n="heroLead">Premium hoodies, jackets and jogging sets. Clear photos, clear prices, easy sizes — and direct WhatsApp ordering.</span></p>
+<div class="hero-cta"><a class="btn btn-red" href="#collection"><span data-i18n="seeCollection">See the collection ↓</span></a><a class="btn btn-ghost" href="tel:+33780784534">Appeler : 07 80 78 45 34</a></div>
 <div class="hero-points"><span><b>Dès 8,00 €</b> · prix affichés</span><span><b>S à XXL</b> selon modèle</span><span><b>Fast delivery</b></span></div>
 </div>
 <div class="hero-photo">
-<img id="heroImg" src="images/puffer-varsity-jacket.jpg" alt="Puffer Varsity Jacket — avant et arrière">
+<img id="heroImgA" src="images/puffer-varsity-jacket.jpg" alt="PS Collections"><img id="heroImgB" src="images/white-los-angeles-hoodie.jpg" alt="PS Collections" style="opacity:0">
 <div class="hero-tag" id="heroTag">Puffer Varsity Jacket — 24,90 €</div>
 <div class="hero-arrows"><button id="heroPrev" aria-label="Précédent">‹</button><button id="heroNext" aria-label="Suivant">›</button></div>
 </div>
@@ -112,14 +119,14 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 </div></div>
 
 <section id="collection"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">La boutique</div><h2>Collection</h2></div>
-<p>Tout est trié au même endroit : nouvelle collection d’abord, puis les classiques. Choisissez la taille, cliquez Commander, remplissez vos coordonnées.</p></div>
+<div class="sec-head"><div><div class="kicker"><span data-i18n="shopKicker">The shop</span></div><h2>Collection</h2></div>
+<p><span data-i18n="collectionSub">Everything sorted in one place: new collection first, then classics. Choose size and quantity, see the total, order on WhatsApp.</span></p></div>
 <div class="filters" id="filters">
-<button class="filter active" data-filter="all">Tout</button>
-<button class="filter" data-filter="nouveau">Nouvelle collection</button>
+<button class="filter active" data-filter="all" data-i18n="fAll">All</button>
+<button class="filter" data-filter="nouveau" data-i18n="fNew">New collection</button>
 <button class="filter" data-filter="hoodies">Hoodies</button>
 <button class="filter" data-filter="vestes">Vestes</button>
-<button class="filter" data-filter="ensembles">Ensembles</button>
+<button class="filter" data-filter="ensembles" data-i18n="fSets">Sets</button>
 <button class="filter" data-filter="tshirts">T-shirts</button>
 </div>
 <div class="grid" id="grid"></div>
@@ -127,13 +134,13 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 
 
 <section id="lookbook" style="background:#fff"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">Portés en vrai</div><h2>Nos modèles</h2></div>
-<p>Les vêtements portés par nos modèles. Likez vos préférés, voyez le prix, commandez directement.</p></div>
+<div class="sec-head"><div><div class="kicker"><span data-i18n="modelsKicker">Worn in real life</span></div><h2><span data-i18n="modelsTitle">Our models</span></h2></div>
+<p><span data-i18n="modelsSub">Clothes worn by our models. Like your favourites, see the price, order directly.</span></p></div>
 <div class="grid" id="lookGrid"></div>
 </div></section>
 
 <section id="commander" style="background:#fafafa;border-block:1px solid var(--line)"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">Simple et rapide</div><h2>Comment commander</h2></div></div>
+<div class="sec-head"><div><div class="kicker"><span data-i18n="howKicker">Simple and fast</span></div><h2><span data-i18n="howTitle">How to order</span></h2></div></div>
 <div class="steps">
 <div class="step"><i>1</i><h3>Choisissez</h3><p>Le modèle et la taille S, M, L, XL ou XXL selon l’article.</p></div>
 <div class="step"><i>2</i><h3>Vos coordonnées</h3><p>Nom, numéro WhatsApp et ville de livraison. C’est obligatoire pour valider la commande.</p></div>
@@ -141,14 +148,14 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 </div></div></section>
 
 <section id="avis"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">Avis clients</div><h2>Ils ont commandé</h2></div><p>Votre avis est enregistré et publié après validation.</p></div>
+<div class="sec-head"><div><div class="kicker"><span data-i18n="reviewsKicker">Customer reviews</span></div><h2><span data-i18n="reviewsTitle">They ordered</span></h2></div><p data-i18n="reviewSub">Your review is published immediately for everyone.</p></div>
 <div class="reviews">
 <form class="review" id="commentForm">
 <input name="name" required maxlength="80" placeholder="Votre prénom">
 <select name="product" id="commentProduct" required></select>
 <select name="rating"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Très bien</option><option value="3">★★★ Bien</option><option value="2">★★ Moyen</option><option value="1">★ Déçu</option></select>
 <textarea name="comment" required maxlength="1000" placeholder="Votre commentaire..."></textarea>
-<button class="btn btn-red" type="submit">Envoyer mon avis</button>
+<button class="btn btn-red" type="submit"><span data-i18n="sendReview">Send my review</span></button>
 <span id="commentMsg" class="muted"></span>
 </form>
 <div id="comments"><p class="muted">Chargement des avis…</p></div>
@@ -190,7 +197,7 @@ const API='https://script.google.com/macros/s/AKfycbzSgMuM_5jO3OWYkOh3XoH5qfQCqC
 const WA='33751392075';
 const sessionId=localStorage.getItem('ps_session')||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));localStorage.setItem('ps_session',sessionId);
 function info(){const ua=navigator.userAgent;return{device:/Mobi|Android|iPhone/i.test(ua)?'Mobile':'Desktop',browser:ua.includes('Edg')?'Edge':ua.includes('Chrome')?'Chrome':ua.includes('Safari')?'Safari':ua.includes('Firefox')?'Firefox':'Autre',os:ua.includes('iPhone')||ua.includes('iPad')?'iOS':ua.includes('Android')?'Android':ua.includes('Windows')?'Windows':ua.includes('Mac')?'macOS':'Autre'}}
-async function send(payload){try{await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...payload,session_id:sessionId,page:location.href,...info()})})}catch(e){}}
+async function send(payload){try{const data={...payload,session_id:sessionId,page:location.href,...info()};const r=await fetch(API+'?action=post&payload='+encodeURIComponent(JSON.stringify(data)));return await r.json()}catch(e){return null}}
 const q=new URLSearchParams(location.search);
 send({action:'visit',referrer:document.referrer,utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',language:navigator.language,screen:screen.width+'x'+screen.height,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone});
 
@@ -217,10 +224,16 @@ function render(filter='all'){
   <div class="views"><span>${p.view}</span><span>${p.sizes[0]}–${p.sizes[p.sizes.length-1]}</span></div></div>
   <div class="body"><div class="cat">${p.label}</div><div class="name">${p.name}</div><p class="desc">${p.desc}</p>
   <div class="sizes">${p.sizes.map(s=>`<button class="size ${s==='M'?'active':''}" data-size="${s}">${s}</button>`).join('')}</div>
+  <div class="qty"><span data-i18n="qty">Qty</span><button class="qminus">−</button><b class="qval">1</b><button class="qplus">+</button><span class="total">${fmt(p.price)}</span>${p.stock!==undefined&&p.stock<=5?'<span style="color:#e4161c;font-weight:900">Stock: '+p.stock+'</span>':''}</div>
   <div class="row"><div class="price">${fmt(p.price)}</div>
   <button class="like" data-product="${p.name}">♥ <span>0</span></button>
-  <button class="order" data-order="${p.name}">Commander</button></div></div></article>`).join('');
- grid.querySelectorAll('.card').forEach(card=>{
+  <button class="order" data-order="${p.name}" data-i18n="orderBtn">Order</button></div></div></article>`).join('');
+ grid.querySelectorAll('.card').forEach((card,i)=>{
+  const p=list[i];let qty=1;
+  const upd=()=>{card.querySelector('.qval').textContent=qty;card.querySelector('.total').textContent=fmt(p.price*qty);card.dataset.qty=qty};
+  card.querySelector('.qminus').onclick=()=>{qty=Math.max(1,qty-1);upd()};
+  card.querySelector('.qplus').onclick=()=>{qty=Math.min(p.stock>0?p.stock:20,qty+1);upd()};
+  card.dataset.qty=1;
   card.querySelectorAll('.size').forEach(b=>b.onclick=()=>{card.querySelectorAll('.size').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
  });
  loadPublic();
@@ -232,8 +245,12 @@ document.getElementById('filters').addEventListener('click',e=>{
 });
 document.getElementById('commentProduct').innerHTML=PRODUCTS.map(p=>`<option>${p.name}</option>`).join('');
 
+let productsLoaded=false;
 async function loadPublic(){
  try{const d=await(await fetch(API+'?action=public')).json();
+ if(!productsLoaded&&d.products&&d.products.length){productsLoaded=true;PRODUCTS.length=0;d.products.forEach(p=>PRODUCTS.push(p));hero=PRODUCTS.slice(0,6);
+  document.getElementById('commentProduct').innerHTML=PRODUCTS.map(p=>`<option>${p.name}</option>`).join('');render(document.querySelector('.filter.active')?.dataset.filter||'all');return}
+ if(d.messages&&d.messages.length){const a=document.getElementById('announce');a.textContent=d.messages[0].text;a.style.display='block'}
  document.querySelectorAll('.like').forEach(b=>b.querySelector('span').textContent=d.likes[b.dataset.product]||0);
  document.getElementById('comments').innerHTML=d.comments.length?d.comments.map(c=>`<div class="comment"><b>${c.name}</b> · ${c.product} · ${'★'.repeat(c.rating)}<p>${c.comment}</p></div>`).join(''):'<p class="muted">Aucun avis publié pour le moment. Soyez le premier !</p>';
  }catch(e){document.getElementById('comments').innerHTML='<p class="muted">Avis momentanément indisponibles.</p>'}
@@ -245,7 +262,7 @@ document.addEventListener('click',e=>{
 document.getElementById('commentForm').addEventListener('submit',async e=>{
  e.preventDefault();const f=new FormData(e.target);const msg=document.getElementById('commentMsg');msg.textContent='Envoi…';
  await send({action:'comment',name:f.get('name'),product:f.get('product'),rating:f.get('rating'),comment:f.get('comment')});
- msg.textContent='Merci ! Avis enregistré, en attente de validation.';e.target.reset();
+ msg.textContent='Thank you! Your review is published.';e.target.reset();loadPublic();
 });
 
 
@@ -260,16 +277,25 @@ const LOOK=[
 document.getElementById('lookGrid').innerHTML=LOOK.map(p=>`<article class="card">
  <div class="photo"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="badge">PORTÉ EN VRAI</span></div>
  <div class="body"><div class="cat">Modèle PS Collections</div><div class="name">${p.name}</div>
+ <div class="qty" style="margin-top:12px"><span>Qty</span><button class="lqminus">−</button><b class="lqval">1</b><button class="lqplus">+</button><span class="total">${fmt(p.price)}</span></div>
  <div class="row" style="margin-top:14px"><div class="price">${fmt(p.price)}</div>
  <button class="like" data-product="Lookbook - ${p.name}">♥ <span>0</span></button>
- <button class="order" data-order-look="${p.name}" data-price="${fmt(p.price)}">Commander</button></div></div></article>`).join('');
+ <button class="order" data-order-look="${p.name}" data-price="${fmt(p.price)}" class="order" data-i18n="orderBtn">Order</button></div></div></article>`).join('');
 
+document.querySelectorAll('#lookGrid .card').forEach((card,i)=>{const p=LOOK[i];let qty=1;card.dataset.qty=1;
+ const upd=()=>{card.querySelector('.lqval').textContent=qty;card.querySelector('.total').textContent=fmt(p.price*qty);card.dataset.qty=qty};
+ card.querySelector('.lqminus').onclick=()=>{qty=Math.max(1,qty-1);upd()};
+ card.querySelector('.lqplus').onclick=()=>{qty=Math.min(20,qty+1);upd()};});
 /* Hero */
-const hero=PRODUCTS.slice(0,6);let hi=0;
-function showHero(){const img=document.getElementById('heroImg');img.style.opacity=.2;setTimeout(()=>{img.src=hero[hi].img;img.alt=hero[hi].name;document.getElementById('heroTag').textContent=hero[hi].name+' — '+fmt(hero[hi].price);img.style.opacity=1},160)}
+let hero=PRODUCTS.slice(0,6);let hi=0,heroFront=true;
+const hA=document.getElementById('heroImgA'),hB=document.getElementById('heroImgB');
+[hA,hB].forEach(im=>im.style.transition='opacity 1.4s ease');
+function showHero(){const show=heroFront?hB:hA,hide=heroFront?hA:hB;show.src=hero[hi].img;show.alt=hero[hi].name;
+ requestAnimationFrame(()=>{show.style.opacity=1;hide.style.opacity=0});
+ document.getElementById('heroTag').textContent=hero[hi].name+' — '+fmt(hero[hi].price);heroFront=!heroFront}
 document.getElementById('heroNext').onclick=()=>{hi=(hi+1)%hero.length;showHero()};
 document.getElementById('heroPrev').onclick=()=>{hi=(hi-1+hero.length)%hero.length;showHero()};
-setInterval(()=>{hi=(hi+1)%hero.length;showHero()},4500);
+setInterval(()=>{hi=(hi+1)%hero.length;showHero()},7000);
 
 /* Commande : nom + numéro + ville obligatoires, enregistrée dans l'admin */
 let pending={product:'Commande PS Collections',size:'',price:''};
@@ -285,11 +311,11 @@ function openOrder(product,size,price){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-order]');
- if(b){const card=b.closest('.card');const p=PRODUCTS.find(x=>x.name===b.dataset.order);
-  openOrder(p.name,card.querySelector('.size.active').dataset.size,fmt(p.price));
-  send({action:'lead',product:p.name,size:card.querySelector('.size.active').dataset.size,price:fmt(p.price),channel:'WhatsApp'});return}
+ if(b){const card=b.closest('.card');const p=PRODUCTS.find(x=>x.name===b.dataset.order);const qty=Number(card.dataset.qty||1);
+  openOrder(p.name+' × '+qty,card.querySelector('.size.active').dataset.size,fmt(p.price*qty));
+  send({action:'lead',product:p.name+' x'+qty,size:card.querySelector('.size.active').dataset.size,price:fmt(p.price*qty),channel:'WhatsApp'});return}
  const look=e.target.closest('[data-order-look]');
- if(look){openOrder(look.dataset.orderLook,'M',look.dataset.price);send({action:'lead',product:look.dataset.orderLook,size:'M',price:look.dataset.price,channel:'WhatsApp'});return}
+ if(look){const card=look.closest('.card');const qty=Number(card.dataset.qty||1);const unit=parseFloat(look.dataset.price.replace(',','.'));openOrder(look.dataset.orderLook+' × '+qty,'M',fmt(unit*qty));send({action:'lead',product:look.dataset.orderLook,size:'M',price:look.dataset.price,channel:'WhatsApp'});return}
  if(e.target.closest('[data-order-generic]'))openOrder('Commande / question PS Collections','','');
 });
 document.getElementById('oCancel').onclick=()=>modal.style.display='none';
@@ -309,5 +335,18 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
  modal.style.display='none';btn.disabled=false;btn.textContent='Enregistrer et envoyer sur WhatsApp';
  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(final),'_blank');
 });
+
+/* Langues EN / FR / Tamil — défaut English */
+const I18N={
+en:{orderWa:'Order on WhatsApp',top1:'New collection available',navCollection:'Collection',navModels:'Worn in real life',navOrder:'Order',navReviews:'Reviews',heroEyebrow:'New collection · Winter 2026',heroLead:'Premium hoodies, jackets and jogging sets. Clear photos, clear prices, easy sizes — and direct WhatsApp ordering.',seeCollection:'See the collection ↓',shopKicker:'The shop',collectionSub:'Everything sorted in one place: new collection first, then classics. Choose size and quantity, see the total, order on WhatsApp.',fAll:'All',fNew:'New collection',fSets:'Sets',modelsKicker:'Worn in real life',modelsTitle:'Our models',modelsSub:'Clothes worn by our models. Like your favourites, see the price, order directly.',howKicker:'Simple and fast',howTitle:'How to order',reviewsKicker:'Customer reviews',reviewsTitle:'They ordered',reviewSub:'Your review is published immediately for everyone.',sendReview:'Send my review',orderBtn:'Order',qty:'Qty'},
+fr:{orderWa:'Commander sur WhatsApp',top1:'Nouvelle collection disponible',navCollection:'Collection',navModels:'Portés en vrai',navOrder:'Commander',navReviews:'Avis',heroEyebrow:'Nouvelle collection · Hiver 2026',heroLead:'Hoodies, vestes et ensembles jogging premium. Photos nettes, prix clairs, tailles simples — commande directe sur WhatsApp.',seeCollection:'Voir la collection ↓',shopKicker:'La boutique',collectionSub:'Tout est trié au même endroit : nouvelle collection d’abord, puis les classiques. Choisissez taille et quantité, voyez le total, commandez sur WhatsApp.',fAll:'Tout',fNew:'Nouvelle collection',fSets:'Ensembles',modelsKicker:'Portés en vrai',modelsTitle:'Nos modèles',modelsSub:'Les vêtements portés par nos modèles. Likez vos préférés, voyez le prix, commandez directement.',howKicker:'Simple et rapide',howTitle:'Comment commander',reviewsKicker:'Avis clients',reviewsTitle:'Ils ont commandé',reviewSub:'Votre avis est publié immédiatement pour tout le monde.',sendReview:'Envoyer mon avis',orderBtn:'Commander',qty:'Qté'},
+ta:{orderWa:'WhatsApp-ல் ஆர்டர் செய்யுங்கள்',top1:'புதிய கலெக்ஷன் வந்துவிட்டது',navCollection:'கலெக்ஷன்',navModels:'நேரடி புகைப்படங்கள்',navOrder:'ஆர்டர்',navReviews:'மதிப்புரைகள்',heroEyebrow:'புதிய கலெக்ஷன் · குளிர்காலம் 2026',heroLead:'தரமான ஹூடிகள், ஜாக்கெட்டுகள், ஜாகிங் செட்கள். தெளிவான புகைப்படங்கள், தெளிவான விலைகள் — WhatsApp-ல் நேரடியாக ஆர்டர் செய்யுங்கள்.',seeCollection:'கலெக்ஷனைப் பாருங்கள் ↓',shopKicker:'கடை',collectionSub:'எல்லாம் ஒரே இடத்தில்: முதலில் புதிய கலெக்ஷன், பிறகு கிளாசிக். அளவு மற்றும் எண்ணிக்கையைத் தேர்ந்தெடுத்து, மொத்தத்தைப் பார்த்து WhatsApp-ல் ஆர்டர் செய்யுங்கள்.',fAll:'அனைத்தும்',fNew:'புதிய கலெக்ஷன்',fSets:'செட்கள்',modelsKicker:'நேரடி புகைப்படங்கள்',modelsTitle:'எங்கள் மாடல்கள்',modelsSub:'எங்கள் மாடல்கள் அணிந்த ஆடைகள். பிடித்ததற்கு லைக் செய்யுங்கள், விலையைப் பாருங்கள், நேரடியாக ஆர்டர் செய்யுங்கள்.',howKicker:'எளிது, வேகம்',howTitle:'எப்படி ஆர்டர் செய்வது',reviewsKicker:'வாடிக்கையாளர் மதிப்புரைகள்',reviewsTitle:'அவர்கள் ஆர்டர் செய்தார்கள்',reviewSub:'உங்கள் மதிப்புரை உடனே எல்லோருக்கும் வெளியாகும்.',sendReview:'மதிப்புரையை அனுப்பு',orderBtn:'ஆர்டர்',qty:'எண்ணிக்கை'}
+};
+let LANG=localStorage.getItem('ps_lang')||'en';
+function applyLang(lang){LANG=lang;localStorage.setItem('ps_lang',lang);document.documentElement.lang=lang==='ta'?'ta':lang;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(I18N[lang][k])el.textContent=I18N[lang][k]});
+ document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));}
+document.getElementById('langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)applyLang(b.dataset.lang)});
+applyLang(LANG);
 </script>
 </body></html>
