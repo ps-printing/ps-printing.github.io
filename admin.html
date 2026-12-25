@@ -94,7 +94,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;borde
 <div class="card"><h2>❤️ Derniers likes — qui a liké, quoi, quand</h2><div id="likesTable"></div></div>
 <div class="card"><h2>Derniers clics commande</h2><div id="leadsTable"></div></div>
 <div class="card"><h2>Ventes enregistrées</h2><div id="salesTable"></div></div>
-<div class="card"><h2>Dernières visites</h2><div id="visits"></div></div>
 <div class="card"><h2>Exporter</h2><button id="exportOrders">Exporter les commandes CSV</button></div>
 </div></div>
 
@@ -163,7 +162,6 @@ function render(d){
  $('comments').innerHTML=d.comments.length?d.comments.map(c=>'<div style="border-bottom:1px solid #2a2a30;padding:12px 0"><b>'+esc(c.name)+'</b> · '+esc(c.product)+' · '+esc(c.rating)+'/5 · '+esc(c.status)+'<p>'+esc(c.comment)+'</p><button onclick="deleteComment(\''+esc(c.id)+'\')">Supprimer ce commentaire</button></div>').join(''):'<p class="muted">Aucun commentaire.</p>';
  $('leadsTable').innerHTML=table(d.leads.slice(-30).reverse().map(l=>[new Date(l.timestamp).toLocaleString('fr-FR'),l.product,l.size,l.price,l.channel,l.device]));
  $('salesTable').innerHTML=d.sales.length?table(d.sales.slice(-50).reverse().map(x=>[x.date,x.order_id,x.product,x.size,x.quantity,x.amount_eur+' €',x.status,x.city])):'<p class="muted">Aucune vente manuelle.</p>';
- $('visits').innerHTML=table(d.visits.slice(-30).reverse().map(v=>[new Date(v.timestamp).toLocaleString('fr-FR'),v.device,v.browser,v.os,v.utm_source||v.referrer||'Direct',v.language]));
 }
 async function refresh(){ $('msg').textContent='Chargement…'; render(await load()); $('msg').textContent='Données à jour.'; }
 window.deleteOrder=async id=>{if(!confirm('Supprimer définitivement cette commande ?'))return;await post({action:'delete_order',order_id:id});refresh()};
