@@ -50,7 +50,7 @@ h2{font-family:Archivo,sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);line-height
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.25s}
 .card{box-shadow:0 10px 30px rgba(0,0,0,.06)}.card:hover{transform:translateY(-5px);border-color:rgba(228,22,28,.4);box-shadow:0 24px 50px rgba(0,0,0,.14)}
-.photo{position:relative;background:#ececf1}.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center top}
+.photo{position:relative;background:#fff}.photo img{width:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;background:#fff}
 .badge{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;padding:7px 12px;border-radius:999px;font-size:.7rem;font-weight:950;letter-spacing:.08em}
 .views{display:flex;justify-content:space-between;background:#f3f3f6;color:#111;padding:9px 15px;font-size:.72rem;font-weight:950;letter-spacing:.16em}
 .body{padding:19px}.cat{color:#ff5960;font-size:.72rem;font-weight:950;letter-spacing:.18em;text-transform:uppercase}
@@ -79,7 +79,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 @media(max-width:620px){.grid,.steps{grid-template-columns:1fr}.hero{padding-top:42px}section{padding:52px 0}.desc{min-height:0}.topbar .wrap{color:#d8d8de;justify-content:center;text-align:center}
 .mobilebar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}
 .mobilebar a{text-align:center;padding:15px;border-radius:16px;font-weight:950}.mobilebar .wa{background:var(--green);color:#04150a}.mobilebar .call{background:#fff;color:#000}}
-#lookGrid .photo img{aspect-ratio:4/4.6;object-position:center top}
+#lookGrid .photo img{aspect-ratio:4/4.6;object-fit:cover;object-position:center top}
 .qty{display:flex;align-items:center;gap:8px;margin:0 0 14px}.qty button{width:38px;height:38px;border-radius:11px;border:1px solid rgba(0,0,0,.18);background:#fff;font-weight:950;cursor:pointer}.qty b{min-width:28px;text-align:center}.total{font-weight:950;color:var(--red)}
 .langs{display:flex;gap:6px}.langs button{border:1px solid rgba(0,0,0,.16);background:#fff;border-radius:999px;padding:8px 12px;font-weight:900;cursor:pointer}.langs button.active{background:#111;color:#fff}
 .hero-photo img{position:absolute;inset:0;height:100%}.hero-photo{aspect-ratio:4/3.4}
@@ -121,7 +121,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 <h1>PS<br><em>Collections</em></h1>
 <p class="lead"><span data-i18n="heroLead">Premium hoodies, jackets and jogging sets. Clear photos, clear prices, easy sizes — and direct WhatsApp ordering.</span></p>
 <div class="hero-cta"><a class="btn btn-red" href="#collection"><span data-i18n="seeCollection">See the collection ↓</span></a><a class="btn btn-ghost" href="tel:+33780784534">Appeler : 07 80 78 45 34</a></div>
-<div class="hero-points"><span><b>Dès 8,00 €</b> · prix affichés</span><span><b>S à XXL</b> selon modèle</span><span><b>Fast delivery</b></span></div>
+<div class="hero-points"><span><b>Dès 12,90 €</b> · prix affichés</span><span><b>S à XXL</b> selon modèle</span><span><b>Fast delivery</b></span></div>
 </div>
 <div class="hero-photo">
 <img id="heroImgA" src="images/puffer-varsity-jacket.jpg" alt="PS Collections"><img id="heroImgB" src="images/white-los-angeles-hoodie.jpg" alt="PS Collections" style="opacity:0">
@@ -234,7 +234,7 @@ const PRODUCTS=[
 {name:'Hoodie Vintage Couture — Noir',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:19.90,img:'asset/hoodie-noir.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
 {name:'Hoodie Vintage Couture — Écru',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:19.90,img:'asset/hoodie-ecru.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
 {name:'Hoodie Vintage Couture — Gris',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:19.90,img:'asset/hoodie-gris.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
-{name:'T-Shirt Crewneck Everyday',view:'AVANT / ARRIÈRE',cat:'tshirts',group:'classique',label:'Classique · T-shirt',badge:'ESSENTIEL',price:8.00,img:'asset/tshirt.webp',sizes:['S','M','L','XL','XXL'],desc:'Le basique de tous les jours, coton texturé, col rond renforcé, prêt à imprimer.'}
+{name:'T-Shirt Crewneck Everyday',view:'AVANT / ARRIÈRE',cat:'tshirts',group:'classique',label:'Classique · T-shirt',badge:'ESSENTIEL',price:12.9,img:'asset/tshirt.webp',sizes:['S','M','L','XL','XXL'],desc:'Le basique de tous les jours, coton texturé, col rond renforcé, prêt à imprimer.'}
 ];
 const fmt=n=>n.toFixed(2).replace('.',',')+' €';
 const grid=document.getElementById('grid');
@@ -272,13 +272,13 @@ async function loadPublic(){
  if(!productsLoaded&&d.products&&d.products.length){productsLoaded=true;PRODUCTS.length=0;d.products.forEach(p=>PRODUCTS.push(p));hero=PRODUCTS.slice(0,6);
   document.getElementById('commentProduct').innerHTML=PRODUCTS.map(p=>`<option>${p.name}</option>`).join('');render(document.querySelector('.filter.active')?.dataset.filter||'all');return}
  if(d.messages&&d.messages.length){const a=document.getElementById('announce');a.textContent=d.messages[0].text;a.style.display='block'}
- document.querySelectorAll('.like').forEach(b=>b.querySelector('span').textContent=d.likes[b.dataset.product]||0);
+ const likedSet=JSON.parse(localStorage.getItem('ps_liked')||'[]');document.querySelectorAll('.like').forEach(b=>{b.querySelector('span').textContent=d.likes[b.dataset.product]||0;if(likedSet.includes(b.dataset.product))b.classList.add('liked')});
  document.getElementById('comments').innerHTML=d.comments.length?d.comments.map(c=>`<div class="comment"><b>${c.name}</b> · ${c.product} · ${'★'.repeat(c.rating)}<p>${c.comment}</p><small style="color:#888">${c.timestamp?new Date(c.timestamp).toLocaleString((typeof LANG!=='undefined'&&LANG==='fr')?'fr-FR':(typeof LANG!=='undefined'&&LANG==='ta')?'ta-IN':'en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}</small></div>`).join(''):'<p class="muted">Aucun avis publié pour le moment. Soyez le premier !</p>';
  }catch(e){document.getElementById('comments').innerHTML='<p class="muted">Avis momentanément indisponibles.</p>'}
 }
 document.addEventListener('click',e=>{
  const like=e.target.closest('.like');
- if(like&&!like.classList.contains('liked')){like.classList.add('liked');like.querySelector('span').textContent=Number(like.querySelector('span').textContent)+1;send({action:'like',product:like.dataset.product})}
+ if(like&&!like.classList.contains('liked')){like.classList.add('liked');like.querySelector('span').textContent=Number(like.querySelector('span').textContent)+1;const ls=JSON.parse(localStorage.getItem('ps_liked')||'[]');ls.push(like.dataset.product);localStorage.setItem('ps_liked',JSON.stringify(ls));send({action:'like',product:like.dataset.product})}
 });
 document.getElementById('commentForm').addEventListener('submit',async e=>{
  e.preventDefault();const f=new FormData(e.target);const msg=document.getElementById('commentMsg');msg.textContent='Envoi…';
