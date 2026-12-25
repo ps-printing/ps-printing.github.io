@@ -208,6 +208,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 
 <div id="cartBox" style="display:none;position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:18px"><div style="width:min(520px,100%);background:#fff;border-radius:24px;padding:26px;max-height:85vh;overflow:auto"><h3 style="margin:0 0 14px">🛒 <span data-i18n="cartTitle">Your cart</span></h3><div id="cartItems"></div><p id="cartTotal" style="font-weight:950;font-size:1.15rem"></p><p class="muted" data-i18n="delText">Free delivery in Paris. Delivery in 1 to 3 days.</p><button id="cartOrder" class="btn btn-green" style="width:100%;justify-content:center">Order on WhatsApp</button><button id="cartClose" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:10px">Close</button></div></div>
 <div id="sizeBox" style="display:none;position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:18px"><div style="width:min(460px,100%);background:#fff;border-radius:24px;padding:26px"><h3>📏 Size guide</h3><p>S — chest 96 cm<br>M — chest 102 cm<br>L — chest 108 cm<br>XL — chest 114 cm<br>XXL — chest 120 cm</p><p class="muted">Between two sizes? Take the bigger one for hoodies.</p><button id="sizeClose" class="btn btn-ghost" style="width:100%;justify-content:center">Close</button></div></div>
+<button id="floatCart" style="position:fixed;right:16px;bottom:92px;z-index:70;background:#111;color:#f5c542;border:2px solid #f5c542;border-radius:999px;padding:14px 20px;font-weight:950;box-shadow:0 16px 40px rgba(0,0,0,.35);cursor:pointer">🛒 0 · 0,00 €</button>
 <div class="mobilebar"><button class="wa" data-order-generic style="border:0;font:inherit" data-i18n="orderWa">Order on WhatsApp</button><a class="call" href="tel:+33780784534" data-i18n="callBtn">Call</a></div>
 
 <!-- MODAL COMMANDE -->
@@ -419,12 +420,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});</
 /* Search + cart + size guide */
 const fmt2=n=>Number(n).toFixed(2).replace('.',',')+' €';
 let CART=JSON.parse(localStorage.getItem('ps_cart')||'[]');
-function cartRender(){document.getElementById('cartBtn').textContent='🛒 Cart ('+CART.reduce((a,c)=>a+c.qty,0)+')';
+function cartRender(){document.getElementById('cartBtn').textContent='🛒 Cart ('+CART.reduce((a,c)=>a+c.qty,0)+')';document.getElementById('floatCart').textContent='🛒 '+CART.reduce((a,c)=>a+c.qty,0)+' · '+fmt2(CART.reduce((a,c)=>a+c.price*c.qty,0));
 document.getElementById('cartItems').innerHTML=CART.length?CART.map((c,i)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee"><span><b>'+c.name+'</b><br>'+c.size+' × '+c.qty+'</span><span><b>'+fmt2(c.price*c.qty)+'</b> <button data-rm="'+i+'" style="border:0;background:none;cursor:pointer">🗑</button></span></div>').join(''):'<p class="muted">Cart is empty.</p>';
 document.getElementById('cartTotal').textContent='Total: '+fmt2(CART.reduce((a,c)=>a+c.price*c.qty,0))+' · Delivery: FREE in Paris (1-3 days)';
 localStorage.setItem('ps_cart',JSON.stringify(CART))}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-addcart]');if(a){const card=a.closest('.card');const p=PRODUCTS.find(x=>x.name===a.dataset.addcart);const size=card.querySelector('.size.active')?.textContent.trim().split(' ')[0]||'M';CART.push({name:p.name,size:size,qty:Number(card.dataset.qty||1),price:p.price});cartRender();a.textContent='✓ Added';setTimeout(()=>a.textContent='🛒 +',1200)}
 const rm=e.target.closest('[data-rm]');if(rm){CART.splice(Number(rm.dataset.rm),1);cartRender()}});
+document.getElementById('floatCart').onclick=()=>{cartRender();document.getElementById('cartBox').style.display='flex'};
 document.getElementById('cartBtn').onclick=()=>{cartRender();document.getElementById('cartBox').style.display='flex'};
 document.getElementById('cartClose').onclick=()=>document.getElementById('cartBox').style.display='none';
 document.getElementById('cartOrder').onclick=()=>{if(!CART.length)return;const txt=CART.map(c=>c.name+' ('+c.size+' × '+c.qty+')').join(' + ');const tot=fmt2(CART.reduce((a,c)=>a+c.price*c.qty,0));document.getElementById('cartBox').style.display='none';openOrder(txt,'',tot+' · Delivery FREE Paris 1-3 days','')};
