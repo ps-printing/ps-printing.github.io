@@ -415,16 +415,17 @@ function openLightbox(src){document.getElementById('lightboxImg').src=src;docume
 function closeLightbox(e){if(e&&e.target.id==='lightboxImg')return;document.getElementById('lightbox').classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('click',e=>{const img=e.target.closest('.card img,.look img');if(img)openLightbox(img.src)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});/* Search + cart + size guide */
+const fmt2=n=>Number(n).toFixed(2).replace('.',',')+' €';
 let CART=JSON.parse(localStorage.getItem('ps_cart')||'[]');
 function cartRender(){document.getElementById('cartBtn').textContent='🛒 Cart ('+CART.reduce((a,c)=>a+c.qty,0)+')';
-document.getElementById('cartItems').innerHTML=CART.length?CART.map((c,i)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee"><span><b>'+c.name+'</b><br>'+c.size+' × '+c.qty+'</span><span><b>'+fmt(c.price*c.qty)+'</b> <button data-rm="'+i+'" style="border:0;background:none;cursor:pointer">🗑</button></span></div>').join(''):'<p class="muted">Cart is empty.</p>';
-document.getElementById('cartTotal').textContent='Total: '+fmt(CART.reduce((a,c)=>a+c.price*c.qty,0))+' · Delivery: FREE in Paris (1-3 days)';
+document.getElementById('cartItems').innerHTML=CART.length?CART.map((c,i)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee"><span><b>'+c.name+'</b><br>'+c.size+' × '+c.qty+'</span><span><b>'+fmt2(c.price*c.qty)+'</b> <button data-rm="'+i+'" style="border:0;background:none;cursor:pointer">🗑</button></span></div>').join(''):'<p class="muted">Cart is empty.</p>';
+document.getElementById('cartTotal').textContent='Total: '+fmt2(CART.reduce((a,c)=>a+c.price*c.qty,0))+' · Delivery: FREE in Paris (1-3 days)';
 localStorage.setItem('ps_cart',JSON.stringify(CART))}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-addcart]');if(a){const card=a.closest('.card');const p=PRODUCTS.find(x=>x.name===a.dataset.addcart);const size=card.querySelector('.size.active')?.textContent.trim().split(' ')[0]||'M';CART.push({name:p.name,size:size,qty:Number(card.dataset.qty||1),price:p.price});cartRender();a.textContent='✓ Added';setTimeout(()=>a.textContent='🛒 +',1200)}
 const rm=e.target.closest('[data-rm]');if(rm){CART.splice(Number(rm.dataset.rm),1);cartRender()}});
 document.getElementById('cartBtn').onclick=()=>{cartRender();document.getElementById('cartBox').style.display='flex'};
 document.getElementById('cartClose').onclick=()=>document.getElementById('cartBox').style.display='none';
-document.getElementById('cartOrder').onclick=()=>{if(!CART.length)return;const txt=CART.map(c=>c.name+' ('+c.size+' × '+c.qty+')').join(' + ');const tot=fmt(CART.reduce((a,c)=>a+c.price*c.qty,0));document.getElementById('cartBox').style.display='none';openOrder(txt,'',tot+' · Delivery FREE Paris 1-3 days','')};
+document.getElementById('cartOrder').onclick=()=>{if(!CART.length)return;const txt=CART.map(c=>c.name+' ('+c.size+' × '+c.qty+')').join(' + ');const tot=fmt2(CART.reduce((a,c)=>a+c.price*c.qty,0));document.getElementById('cartBox').style.display='none';openOrder(txt,'',tot+' · Delivery FREE Paris 1-3 days','')};
 document.getElementById('sizeGuideBtn').onclick=()=>document.getElementById('sizeBox').style.display='flex';
 document.getElementById('sizeClose').onclick=()=>document.getElementById('sizeBox').style.display='none';
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#grid .card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')});
