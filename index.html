@@ -83,7 +83,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 .qty{display:flex;align-items:center;gap:8px;margin:0 0 14px}.qty button{width:38px;height:38px;border-radius:11px;border:1px solid rgba(0,0,0,.18);background:#fff;font-weight:950;cursor:pointer}.qty b{min-width:28px;text-align:center}.total{font-weight:950;color:var(--red)}
 .langs{display:flex;gap:6px}.langs button{border:1px solid rgba(0,0,0,.16);background:#fff;border-radius:999px;padding:8px 12px;font-weight:900;cursor:pointer}.langs button.active{background:#111;color:#fff}
 .hero-photo img{position:absolute;inset:0;height:100%}.hero-photo{aspect-ratio:4/3.4}
-.photo img,.hero-photo img{pointer-events:none;user-select:none}
+.hero-photo img{pointer-events:none;user-select:none}.photo img{user-select:none}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}.lightbox.open{display:flex}.lightbox img{max-width:96vw;max-height:90vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}.lightbox .x{position:absolute;top:16px;right:20px;color:#fff;font-size:34px;background:none;border:none;cursor:pointer;line-height:1}.card img,.look img{cursor:zoom-in}</style></head>
 <body>
 <div class="topbar"><div class="wrap"><span><span class="dot">●</span> <b><span data-i18n="top1">New collection available</span></b> · Fast delivery</span><span>WhatsApp <b>07 51 39 20 75</b> · Appel <b>07 80 78 45 34</b></span></div></div>
@@ -106,7 +106,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 </div>
 <div class="hero-photo">
 <img id="heroImgA" src="images/puffer-varsity-jacket.jpg" alt="PS Collections"><img id="heroImgB" src="images/white-los-angeles-hoodie.jpg" alt="PS Collections" style="opacity:0">
-<div class="hero-tag" id="heroTag">Puffer Varsity Jacket — 24,90 €</div>
+<div class="hero-tag" id="heroTag">Puffer Varsity Jacket — 39,90 €</div>
 <div class="hero-arrows"><button id="heroPrev" aria-label="Précédent">‹</button><button id="heroNext" aria-label="Suivant">›</button></div>
 </div>
 </div></div>
@@ -202,14 +202,14 @@ const q=new URLSearchParams(location.search);
 send({action:'visit',referrer:document.referrer,utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',language:navigator.language,screen:screen.width+'x'+screen.height,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone});
 
 const PRODUCTS=[
-{name:'White “Los Angeles” Hoodie',view:'AVANT / ARRIÈRE',cat:'hoodies',group:'nouveau',label:'Nouvelle collection · Hoodie',badge:'NEW ARRIVAL',price:13.90,img:'images/white-los-angeles-hoodie.jpg',sizes:['S','M','L','XL'],desc:'Hoodie blanc, petit logo Los Angeles devant, inscription sur la capuche au dos.'},
-{name:'Black Hoodie',view:'AVANT / ARRIÈRE',cat:'hoodies',group:'nouveau',label:'Nouvelle collection · Hoodie',badge:'BEST SELLER',price:13.90,img:'images/black-hoodie.jpg',sizes:['S','M','L','XL'],desc:'Hoodie noir au style affirmé, vue avant et arrière, parfait en streetwear.'},
-{name:'Puffer Varsity Jacket',view:'AVANT / ARRIÈRE',cat:'vestes',group:'nouveau',label:'Nouvelle collection · Veste',badge:'LIMITED DROP',price:24.90,img:'images/puffer-varsity-jacket.jpg',sizes:['S','M','L','XL'],desc:'Veste puffer varsity noire “BLACK”, chaude et imposante, finitions rayées.'},
-{name:'Jogging Set Noir & Blanc',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'2-PIECE SET',price:24.90,img:'images/jogging-set-black-white.jpg',sizes:['S','M','L','XL'],desc:'Ensemble bicolore noir et blanc, veste zippée à capuche et pantalon assorti.'},
-{name:'Grey Jogging Set',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'TECH FLEECE',price:24.90,img:'images/grey-jogging-set.jpg',sizes:['S','M','L','XL'],desc:'Ensemble jogging gris tech fleece, veste zippée et pantalon assorti.'},
-{name:'Black Jogging Set',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'TECH FLEECE',price:24.90,img:'images/black-jogging-set.jpg',sizes:['S','M','L','XL'],desc:'Ensemble jogging noir tech fleece, sobre, confortable, facile à porter.'},
+{name:'White “Los Angeles” Hoodie',view:'AVANT / ARRIÈRE',cat:'hoodies',group:'nouveau',label:'Nouvelle collection · Hoodie',badge:'NEW ARRIVAL',price:19.90,img:'images/white-los-angeles-hoodie.jpg',sizes:['S','M','L','XL'],desc:'Hoodie blanc, petit logo Los Angeles devant, inscription sur la capuche au dos.'},
+{name:'Black Hoodie',view:'AVANT / ARRIÈRE',cat:'hoodies',group:'nouveau',label:'Nouvelle collection · Hoodie',badge:'BEST SELLER',price:19.90,img:'images/black-hoodie.jpg',sizes:['S','M','L','XL'],desc:'Hoodie noir au style affirmé, vue avant et arrière, parfait en streetwear.'},
+{name:'Puffer Varsity Jacket',view:'AVANT / ARRIÈRE',cat:'vestes',group:'nouveau',label:'Nouvelle collection · Veste',badge:'LIMITED DROP',price:39.90,img:'images/puffer-varsity-jacket.jpg',sizes:['S','M','L','XL'],desc:'Veste puffer varsity noire “BLACK”, chaude et imposante, finitions rayées.'},
+{name:'Jogging Set Noir & Blanc',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'2-PIECE SET',price:29.90,img:'images/jogging-set-black-white.jpg',sizes:['S','M','L','XL'],desc:'Ensemble bicolore noir et blanc, veste zippée à capuche et pantalon assorti.'},
+{name:'Grey Jogging Set',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'TECH FLEECE',price:29.90,img:'images/grey-jogging-set.jpg',sizes:['S','M','L','XL'],desc:'Ensemble jogging gris tech fleece, veste zippée et pantalon assorti.'},
+{name:'Black Jogging Set',view:'AVANT / ARRIÈRE',cat:'ensembles',group:'nouveau',label:'Nouvelle collection · Ensemble',badge:'TECH FLEECE',price:29.90,img:'images/black-jogging-set.jpg',sizes:['S','M','L','XL'],desc:'Ensemble jogging noir tech fleece, sobre, confortable, facile à porter.'},
 {name:'Veste Teddy 2-en-1 Réversible',view:'CÔTÉ TEDDY / CÔTÉ LISSE',cat:'vestes',group:'classique',label:'Classique · Veste',badge:'2-EN-1',price:39.90,img:'asset/teddy.webp',sizes:['S','M','L','XL'],desc:'Teddy fleece ultra doux d’un côté, finition lisse de l’autre : deux looks, une veste.'},
-{name:'Hoodie Double Face',view:'AVANT / ARRIÈRE',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'2 LOOKS · 1 HOODIE',price:25.00,img:'asset/double-sided.webp',sizes:['S','M','L','XL','XXL'],desc:'Léger, durable et réversible. Côté uni ou côté imprimé, selon votre humeur.'},
+{name:'Hoodie Double Face',view:'AVANT / ARRIÈRE',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'2 LOOKS · 1 HOODIE',price:19.90,img:'asset/double-sided.webp',sizes:['S','M','L','XL','XXL'],desc:'Léger, durable et réversible. Côté uni ou côté imprimé, selon votre humeur.'},
 {name:'Hoodie Vintage Couture — Noir',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:19.90,img:'asset/hoodie-noir.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
 {name:'Hoodie Vintage Couture — Écru',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:19.90,img:'asset/hoodie-ecru.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
 {name:'Hoodie Vintage Couture — Gris',view:'VUE AVANT',cat:'hoodies',group:'classique',label:'Classique · Hoodie',badge:'VINTAGE COUTURE',price:19.90,img:'asset/hoodie-gris.webp',sizes:['S','M','L','XL','XXL'],desc:'Coupe oversize effet délavé, impression nette sur la poitrine, molleton doux.'},
