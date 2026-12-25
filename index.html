@@ -181,10 +181,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 </div></div></section>
 
 
-<section id="fidelite" style="padding-top:0"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">PS Club</div><h2 id="loyalTitle">My loyalty card</h2></div><p id="loyalSub">Optional — join free, collect points, get rewards. Ordering works without an account too.</p></div>
-<div id="loyalBox"></div>
-</div></section>
+<section id="fidelite" style="padding-top:0"><div class="wrap"><div class="contact"><div><div class="kicker">PS Club</div><h2>My loyalty card</h2><p class="muted" style="margin-top:10px">Optional — join free, collect 1 point per order, get rewards.</p></div><a class="btn btn-red" href="clients.html">Open my card →</a></div></div></section>
 <section id="contact" style="padding-top:0"><div class="wrap"><div class="contact">
 <div><div class="kicker">Commandes en gros & personnalisation</div><h2>Un projet ?</h2><p class="muted" style="margin-top:10px;max-width:560px">Clubs, événements, entreprises ou visuel spécial : écrivez-nous sur WhatsApp avec la quantité et votre idée.</p></div>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-green" data-order-generic>WhatsApp : 07 51 39 20 75</button><a class="btn btn-ghost" href="tel:+33780784534">Appeler</a></div>
@@ -358,9 +355,9 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
  fr:{hi:'Bonjour PS Printing, je souhaite commander : ',size:'Taille',confirm:'. Merci de me confirmer la disponibilité.',photo:'Photo du produit',order:'Commande',name:'Nom',phone:'Numéro WhatsApp',city:'Ville de livraison'},
  ta:{hi:'வணக்கம் PS Printing, நான் ஆர்டர் செய்ய விரும்புகிறேன்: ',size:'அளவு',confirm:'. கிடைக்குமா என்று உறுதிப்படுத்துங்கள்.',photo:'பொருளின் புகைப்படம்',order:'ஆர்டர்',name:'பெயர்',phone:'WhatsApp எண்',city:'டெலிவரி நகரம்'}}[L]||{};
  const message=T.hi+pending.product+(pending.size?' — '+T.size+' '+pending.size:'')+(pending.price?' — '+pending.price:'')+T.confirm;
- await send({action:'order',order_id:orderId,name,phone,city,message,amount_eur:pending.price?pending.price.replace(' €','').replace(',','.'):'',status:'En attente',channel:'WhatsApp'});
+ const orderRes=await send({action:'order',order_id:orderId,name,phone,city,message,amount_eur:pending.price?pending.price.replace(' €','').replace(',','.'):'',status:'En attente',channel:'WhatsApp'});
  const final=message+(pending.img?'\n\n📸 '+T.photo+' : https://ps-printing.github.io/'+pending.img.replace(/^\//,''):'')+'\n\n'+T.order+' : '+orderId+'\n'+T.name+' : '+name+'\n'+T.phone+' : '+phone+'\n'+T.city+' : '+city;
- modal.style.display='none';btn.disabled=false;btn.textContent='Enregistrer et envoyer sur WhatsApp';
+ if(orderRes&&orderRes.points!==null&&orderRes.points!==undefined){const cl=JSON.parse(localStorage.getItem('ps_client')||'null');if(cl){cl.points=orderRes.points;localStorage.setItem('ps_client',JSON.stringify(cl))}} modal.style.display='none';btn.disabled=false;btn.textContent='Enregistrer et envoyer sur WhatsApp';
  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(final),'_blank');
 });
 
