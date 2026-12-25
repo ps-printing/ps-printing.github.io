@@ -329,9 +329,13 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
  const btn=document.getElementById('oSubmit');btn.disabled=true;btn.textContent='Enregistrement de la commande…';
  localStorage.setItem('ps_customer',JSON.stringify({name,phone,city}));
  const orderId='PS-'+Date.now().toString(36).toUpperCase();
- const message='Bonjour PS Printing, je souhaite commander : '+pending.product+(pending.size?' — Taille '+pending.size:'')+(pending.price?' — '+pending.price:'')+'. Merci de me confirmer la disponibilité.';
+ const L=(typeof LANG!=='undefined'?LANG:(localStorage.getItem('ps_lang')||'en'));
+ const T={en:{hi:'Hello PS Printing, I would like to order: ',size:'Size',confirm:'. Please confirm availability.',photo:'Product photo',order:'Order',name:'Name',phone:'WhatsApp number',city:'Delivery city'},
+ fr:{hi:'Bonjour PS Printing, je souhaite commander : ',size:'Taille',confirm:'. Merci de me confirmer la disponibilité.',photo:'Photo du produit',order:'Commande',name:'Nom',phone:'Numéro WhatsApp',city:'Ville de livraison'},
+ ta:{hi:'வணக்கம் PS Printing, நான் ஆர்டர் செய்ய விரும்புகிறேன்: ',size:'அளவு',confirm:'. கிடைக்குமா என்று உறுதிப்படுத்துங்கள்.',photo:'பொருளின் புகைப்படம்',order:'ஆர்டர்',name:'பெயர்',phone:'WhatsApp எண்',city:'டெலிவரி நகரம்'}}[L]||{};
+ const message=T.hi+pending.product+(pending.size?' — '+T.size+' '+pending.size:'')+(pending.price?' — '+pending.price:'')+T.confirm;
  await send({action:'order',order_id:orderId,name,phone,city,message,amount_eur:pending.price?pending.price.replace(' €','').replace(',','.'):'',status:'En attente',channel:'WhatsApp'});
- const final=message+(pending.img?'\n\n📸 Photo du produit : https://ps-printing.github.io/'+pending.img.replace(/^\//,''):'')+'\n\nCommande : '+orderId+'\nNom : '+name+'\nNuméro WhatsApp : '+phone+'\nVille de livraison : '+city;
+ const final=message+(pending.img?'\n\n📸 '+T.photo+' : https://ps-printing.github.io/'+pending.img.replace(/^\//,''):'')+'\n\n'+T.order+' : '+orderId+'\n'+T.name+' : '+name+'\n'+T.phone+' : '+phone+'\n'+T.city+' : '+city;
  modal.style.display='none';btn.disabled=false;btn.textContent='Enregistrer et envoyer sur WhatsApp';
  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(final),'_blank');
 });
