@@ -271,7 +271,7 @@ async function loadPublic(){
   document.getElementById('commentProduct').innerHTML=PRODUCTS.map(p=>`<option>${p.name}</option>`).join('');render(document.querySelector('.filter.active')?.dataset.filter||'all');return}
  if(d.messages&&d.messages.length){const a=document.getElementById('announce');a.textContent=d.messages[0].text;a.style.display='block'}
  document.querySelectorAll('.like').forEach(b=>b.querySelector('span').textContent=d.likes[b.dataset.product]||0);
- document.getElementById('comments').innerHTML=d.comments.length?d.comments.map(c=>`<div class="comment"><b>${c.name}</b> · ${c.product} · ${'★'.repeat(c.rating)}<p>${c.comment}</p></div>`).join(''):'<p class="muted">Aucun avis publié pour le moment. Soyez le premier !</p>';
+ document.getElementById('comments').innerHTML=d.comments.length?d.comments.map(c=>`<div class="comment"><b>${c.name}</b> · ${c.product} · ${'★'.repeat(c.rating)}<p>${c.comment}</p><small style="color:#888">${c.timestamp?new Date(c.timestamp).toLocaleString((typeof LANG!=='undefined'&&LANG==='fr')?'fr-FR':(typeof LANG!=='undefined'&&LANG==='ta')?'ta-IN':'en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}</small></div>`).join(''):'<p class="muted">Aucun avis publié pour le moment. Soyez le premier !</p>';
  }catch(e){document.getElementById('comments').innerHTML='<p class="muted">Avis momentanément indisponibles.</p>'}
 }
 document.addEventListener('click',e=>{
