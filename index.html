@@ -33,7 +33,7 @@ h1 em{color:var(--red);font-style:italic}
 .hero-points b{color:#111}
 .hero-photo{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(212,175,55,.35);box-shadow:0 35px 80px rgba(0,0,0,.65);background:#ececf1}
 .hero-photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover;transition:opacity .3s}
-.hero-tag{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.82);border:1px solid rgba(255,255,255,.16);padding:10px 15px;border-radius:999px;font-weight:900}
+.hero-tag{position:absolute;left:16px;right:112px;bottom:16px;background:rgba(0,0,0,.82);color:#ffffff !important;font-weight:900;padding:13px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .hero-arrows{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
 .hero-arrows button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.75);color:#fff;font-size:18px;cursor:pointer}
 .trust{border-block:1px solid var(--line);background:#fafafa}
@@ -103,7 +103,8 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
  .filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;-webkit-overflow-scrolling:touch}
  .filter{white-space:nowrap}
  h2{font-size:1.6rem}
-}</style></head>
+}@media(max-width:760px){body{padding-bottom:92px}}
+</style></head>
 <body>
 <div class="topbar"><div class="wrap"><span><span class="dot">●</span> <b><span data-i18n="top1">New collection available</span></b> · Fast delivery</span><span>WhatsApp <b>07 51 39 20 75</b> · Appel <b>07 80 78 45 34</b></span></div></div>
 <div id="announce" style="display:none;background:#e4161c;color:#fff;text-align:center;font-weight:900;padding:11px 16px"></div>
@@ -132,10 +133,10 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 </div></div>
 
 <div class="trust"><div class="wrap">
-<div><b>Photos avant / arrière</b><span>Vous voyez exactement le modèle</span></div>
-<div><b>Prix clairs</b><span>Aucune surprise à la commande</span></div>
-<div><b>Commande WhatsApp</b><span>Nom, numéro et ville, puis c’est envoyé</span></div>
-<div><b>Livraison rapide</b><span>Confirmation directe par PS Printing</span></div>
+<div><b data-i18n="trust1">Photos avant / arrière</b><span data-i18n="trust1s">Vous voyez exactement le modèle</span></div>
+<div><b data-i18n="trust2">Prix clairs</b><span data-i18n="trust2s">Aucune surprise à la commande</span></div>
+<div><b data-i18n="trust3">Commande WhatsApp</b><span data-i18n="trust3s">Nom, numéro et ville, puis c’est envoyé</span></div>
+<div><b data-i18n="trust4">Livraison rapide</b><span data-i18n="trust4s">Confirmation directe par PS Printing</span></div>
 </div></div>
 
 <section id="collection"><div class="wrap">
@@ -185,7 +186,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 <section id="fidelite" style="padding-top:0"><div class="wrap"><div class="contact"><div><div class="kicker">PS Club</div><h2>My loyalty card</h2><p class="muted" style="margin-top:10px">Optional — join free, collect 1 point per order, get rewards.</p></div><a class="btn btn-red" href="clients.html">Open my card →</a></div></div></section>
 <section id="contact" style="padding-top:0"><div class="wrap"><div class="contact">
 <div><div class="kicker">Commandes en gros & personnalisation</div><h2>Un projet ?</h2><p class="muted" style="margin-top:10px;max-width:560px">Clubs, événements, entreprises ou visuel spécial : écrivez-nous sur WhatsApp avec la quantité et votre idée.</p></div>
-<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-green" data-order-generic>WhatsApp : 07 51 39 20 75</button><a class="btn btn-ghost" href="tel:+33780784534">Appeler</a></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-green" data-order-generic>WhatsApp : 07 51 39 20 75</button><a class="btn btn-ghost" href="tel:+33780784534" data-i18n="callBtn">Call</a></div>
 </div></div></section>
 </main>
 
@@ -194,7 +195,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 95px;color:#d8d8de;backgr
 <div>WhatsApp 07 51 39 20 75 · Appel 07 80 78 45 34<br><a href="admin.html" style="text-decoration:underline">Espace admin</a></div>
 </div></footer>
 
-<div class="mobilebar"><button class="wa" data-order-generic style="border:0;font:inherit">Commander WhatsApp</button><a class="call" href="tel:+33780784534">Appeler</a></div>
+<div class="mobilebar"><button class="wa" data-order-generic style="border:0;font:inherit" data-i18n="orderWa">Order on WhatsApp</button><a class="call" href="tel:+33780784534" data-i18n="callBtn">Call</a></div>
 
 <!-- MODAL COMMANDE -->
 <div id="orderModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:18px">
@@ -364,9 +365,9 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
 
 /* Langues EN / FR / Tamil — défaut English */
 const I18N={
-en:{orderWa:'Order on WhatsApp',top1:'New collection available',navCollection:'Collection',navModels:'Worn in real life',navOrder:'Order',navReviews:'Reviews',heroEyebrow:'New collection · Winter 2026',heroLead:'Premium hoodies, jackets and jogging sets. Clear photos, clear prices, easy sizes — and direct WhatsApp ordering.',seeCollection:'See the collection ↓',shopKicker:'The shop',collectionSub:'Everything sorted in one place: new collection first, then classics. Choose size and quantity, see the total, order on WhatsApp.',fAll:'All',fNew:'New collection',fSets:'Sets',modelsKicker:'Worn in real life',modelsTitle:'Our models',modelsSub:'Clothes worn by our models. Like your favourites, see the price, order directly.',howKicker:'Simple and fast',howTitle:'How to order',reviewsKicker:'Customer reviews',reviewsTitle:'They ordered',reviewSub:'Your review is published immediately for everyone.',sendReview:'Send my review',orderBtn:'Order',qty:'Qty'},
-fr:{orderWa:'Commander sur WhatsApp',top1:'Nouvelle collection disponible',navCollection:'Collection',navModels:'Portés en vrai',navOrder:'Commander',navReviews:'Avis',heroEyebrow:'Nouvelle collection · Hiver 2026',heroLead:'Hoodies, vestes et ensembles jogging premium. Photos nettes, prix clairs, tailles simples — commande directe sur WhatsApp.',seeCollection:'Voir la collection ↓',shopKicker:'La boutique',collectionSub:'Tout est trié au même endroit : nouvelle collection d’abord, puis les classiques. Choisissez taille et quantité, voyez le total, commandez sur WhatsApp.',fAll:'Tout',fNew:'Nouvelle collection',fSets:'Ensembles',modelsKicker:'Portés en vrai',modelsTitle:'Nos modèles',modelsSub:'Les vêtements portés par nos modèles. Likez vos préférés, voyez le prix, commandez directement.',howKicker:'Simple et rapide',howTitle:'Comment commander',reviewsKicker:'Avis clients',reviewsTitle:'Ils ont commandé',reviewSub:'Votre avis est publié immédiatement pour tout le monde.',sendReview:'Envoyer mon avis',orderBtn:'Commander',qty:'Qté'},
-ta:{orderWa:'WhatsApp-ல் ஆர்டர் செய்யுங்கள்',top1:'புதிய கலெக்ஷன் வந்துவிட்டது',navCollection:'கலெக்ஷன்',navModels:'நேரடி புகைப்படங்கள்',navOrder:'ஆர்டர்',navReviews:'மதிப்புரைகள்',heroEyebrow:'புதிய கலெக்ஷன் · குளிர்காலம் 2026',heroLead:'தரமான ஹூடிகள், ஜாக்கெட்டுகள், ஜாகிங் செட்கள். தெளிவான புகைப்படங்கள், தெளிவான விலைகள் — WhatsApp-ல் நேரடியாக ஆர்டர் செய்யுங்கள்.',seeCollection:'கலெக்ஷனைப் பாருங்கள் ↓',shopKicker:'கடை',collectionSub:'எல்லாம் ஒரே இடத்தில்: முதலில் புதிய கலெக்ஷன், பிறகு கிளாசிக். அளவு மற்றும் எண்ணிக்கையைத் தேர்ந்தெடுத்து, மொத்தத்தைப் பார்த்து WhatsApp-ல் ஆர்டர் செய்யுங்கள்.',fAll:'அனைத்தும்',fNew:'புதிய கலெக்ஷன்',fSets:'செட்கள்',modelsKicker:'நேரடி புகைப்படங்கள்',modelsTitle:'எங்கள் மாடல்கள்',modelsSub:'எங்கள் மாடல்கள் அணிந்த ஆடைகள். பிடித்ததற்கு லைக் செய்யுங்கள், விலையைப் பாருங்கள், நேரடியாக ஆர்டர் செய்யுங்கள்.',howKicker:'எளிது, வேகம்',howTitle:'எப்படி ஆர்டர் செய்வது',reviewsKicker:'வாடிக்கையாளர் மதிப்புரைகள்',reviewsTitle:'அவர்கள் ஆர்டர் செய்தார்கள்',reviewSub:'உங்கள் மதிப்புரை உடனே எல்லோருக்கும் வெளியாகும்.',sendReview:'மதிப்புரையை அனுப்பு',orderBtn:'ஆர்டர்',qty:'எண்ணிக்கை'}
+en:{orderWa:'Order on WhatsApp',top1:'New collection available',navCollection:'Collection',navModels:'Worn in real life',navOrder:'Order',navReviews:'Reviews',heroEyebrow:'New collection · Winter 2026',heroLead:'Premium hoodies, jackets and jogging sets. Clear photos, clear prices, easy sizes — and direct WhatsApp ordering.',seeCollection:'See the collection ↓',shopKicker:'The shop',collectionSub:'Everything sorted in one place: new collection first, then classics. Choose size and quantity, see the total, order on WhatsApp.',fAll:'All',fNew:'New collection',fSets:'Sets',modelsKicker:'Worn in real life',modelsTitle:'Our models',modelsSub:'Clothes worn by our models. Like your favourites, see the price, order directly.',howKicker:'Simple and fast',howTitle:'How to order',reviewsKicker:'Customer reviews',reviewsTitle:'They ordered',reviewSub:'Your review is published immediately for everyone.',sendReview:'Send my review',orderBtn:'Order',qty:'Qty',callBtn:'Call',trust1:'Front / back photos',trust1s:'You see the exact model',trust2:'Clear prices',trust2s:'No surprises when ordering',trust3:'WhatsApp order',trust3s:'Name, number and city, then sent',trust4:'Fast delivery',trust4s:'Direct confirmation by PS Printing'},
+fr:{orderWa:'Commander sur WhatsApp',top1:'Nouvelle collection disponible',navCollection:'Collection',navModels:'Portés en vrai',navOrder:'Commander',navReviews:'Avis',heroEyebrow:'Nouvelle collection · Hiver 2026',heroLead:'Hoodies, vestes et ensembles jogging premium. Photos nettes, prix clairs, tailles simples — commande directe sur WhatsApp.',seeCollection:'Voir la collection ↓',shopKicker:'La boutique',collectionSub:'Tout est trié au même endroit : nouvelle collection d’abord, puis les classiques. Choisissez taille et quantité, voyez le total, commandez sur WhatsApp.',fAll:'Tout',fNew:'Nouvelle collection',fSets:'Ensembles',modelsKicker:'Portés en vrai',modelsTitle:'Nos modèles',modelsSub:'Les vêtements portés par nos modèles. Likez vos préférés, voyez le prix, commandez directement.',howKicker:'Simple et rapide',howTitle:'Comment commander',reviewsKicker:'Avis clients',reviewsTitle:'Ils ont commandé',reviewSub:'Votre avis est publié immédiatement pour tout le monde.',sendReview:'Envoyer mon avis',orderBtn:'Commander',qty:'Qté',callBtn:'Appeler',trust1:'Photos avant / arrière',trust1s:'Vous voyez exactement le modèle',trust2:'Prix clairs',trust2s:'Aucune surprise à la commande',trust3:'Commande WhatsApp',trust3s:'Nom, numéro et ville, puis c’est envoyé',trust4:'Livraison rapide',trust4s:'Confirmation directe par PS Printing'},
+ta:{orderWa:'WhatsApp-ல் ஆர்டர் செய்யுங்கள்',top1:'புதிய கலெக்ஷன் வந்துவிட்டது',navCollection:'கலெக்ஷன்',navModels:'நேரடி புகைப்படங்கள்',navOrder:'ஆர்டர்',navReviews:'மதிப்புரைகள்',heroEyebrow:'புதிய கலெக்ஷன் · குளிர்காலம் 2026',heroLead:'தரமான ஹூடிகள், ஜாக்கெட்டுகள், ஜாகிங் செட்கள். தெளிவான புகைப்படங்கள், தெளிவான விலைகள் — WhatsApp-ல் நேரடியாக ஆர்டர் செய்யுங்கள்.',seeCollection:'கலெக்ஷனைப் பாருங்கள் ↓',shopKicker:'கடை',collectionSub:'எல்லாம் ஒரே இடத்தில்: முதலில் புதிய கலெக்ஷன், பிறகு கிளாசிக். அளவு மற்றும் எண்ணிக்கையைத் தேர்ந்தெடுத்து, மொத்தத்தைப் பார்த்து WhatsApp-ல் ஆர்டர் செய்யுங்கள்.',fAll:'அனைத்தும்',fNew:'புதிய கலெக்ஷன்',fSets:'செட்கள்',modelsKicker:'நேரடி புகைப்படங்கள்',modelsTitle:'எங்கள் மாடல்கள்',modelsSub:'எங்கள் மாடல்கள் அணிந்த ஆடைகள். பிடித்ததற்கு லைக் செய்யுங்கள், விலையைப் பாருங்கள், நேரடியாக ஆர்டர் செய்யுங்கள்.',howKicker:'எளிது, வேகம்',howTitle:'எப்படி ஆர்டர் செய்வது',reviewsKicker:'வாடிக்கையாளர் மதிப்புரைகள்',reviewsTitle:'அவர்கள் ஆர்டர் செய்தார்கள்',reviewSub:'உங்கள் மதிப்புரை உடனே எல்லோருக்கும் வெளியாகும்.',sendReview:'மதிப்புரையை அனுப்பு',orderBtn:'ஆர்டர்',qty:'எண்ணிக்கை',callBtn:'அழைக்கவும்',trust1:'முன் / பின் புகைப்படங்கள்',trust1s:'சரியான மாடலைப் பாருங்கள்',trust2:'தெளிவான விலைகள்',trust2s:'ஆர்டரில் ஆச்சரியம் இல்லை',trust3:'WhatsApp ஆர்டர்',trust3s:'பெயர், எண், நகரம் — அனுப்பப்படும்',trust4:'வேகமான டெலிவரி',trust4s:'PS Printing நேரடி உறுதிப்படுத்தல்'}
 };
 let LANG=localStorage.getItem('ps_lang')||'en';
 function applyLang(lang){LANG=lang;localStorage.setItem('ps_lang',lang);document.documentElement.lang=lang==='ta'?'ta':lang;
