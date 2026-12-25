@@ -414,7 +414,9 @@ renderLoyal();
 function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden'}
 function closeLightbox(e){if(e&&e.target.id==='lightboxImg')return;document.getElementById('lightbox').classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('click',e=>{const img=e.target.closest('.card img,.look img');if(img)openLightbox(img.src)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});/* Search + cart + size guide */
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});</script>
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)"><button class="x" aria-label="Close">×</button><img id="lightboxImg" alt=""></div><script>try{
+/* Search + cart + size guide */
 const fmt2=n=>Number(n).toFixed(2).replace('.',',')+' €';
 let CART=JSON.parse(localStorage.getItem('ps_cart')||'[]');
 function cartRender(){document.getElementById('cartBtn').textContent='🛒 Cart ('+CART.reduce((a,c)=>a+c.qty,0)+')';
@@ -430,5 +432,6 @@ document.getElementById('sizeGuideBtn').onclick=()=>document.getElementById('siz
 document.getElementById('sizeClose').onclick=()=>document.getElementById('sizeBox').style.display='none';
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#grid .card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')});
 cartRender();
-</script>
-<div class="lightbox" id="lightbox" onclick="closeLightbox(event)"><button class="x" aria-label="Close">×</button><img id="lightboxImg" alt=""></div></body></html>
+
+}catch(e){console.error(e)}</script>
+</body></html>
