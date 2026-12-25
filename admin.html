@@ -162,7 +162,7 @@ function render(d){
  bars('platforms',countBy(d.visits,v=>v.utm_source||(v.referrer?(()=>{try{return new URL(v.referrer).hostname}catch(e){return v.referrer}})():'Direct / inconnu')));
  bars('days',countBy(d.visits,v=>new Date(v.timestamp).toLocaleDateString('fr-FR')).slice(0,7));
  bars('sources',countBy(d.visits,v=>v.utm_source||v.referrer||'Direct'));
- $('comments').innerHTML=d.comments.length?d.comments.map(c=>'<div style="border-bottom:1px solid #2a2a30;padding:12px 0"><b>'+esc(c.name)+'</b> · '+esc(c.product)+' · '+esc(c.rating)+'/5 · '+esc(c.status)+'<p>'+esc(c.comment)+'</p><button onclick="deleteComment(\''+esc(c.id)+'\')">Supprimer ce commentaire</button></div>').join(''):'<p class="muted">Aucun commentaire.</p>';
+ $('comments').innerHTML=d.comments.length?d.comments.map(c=>'<div style="border-bottom:1px solid #2a2a30;padding:12px 0"><b>'+esc(c.name)+'</b> · '+esc(c.product)+' · '+esc(c.rating)+'/5 · '+esc(c.status)+'<p>'+esc(c.comment)+'</p>'+(c.reply?'<p style="background:#1c1608;border-left:3px solid #f5c542;padding:8px 12px">⭐ <b>PS Printing :</b> '+esc(c.reply)+'</p>':'')+'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input placeholder="Répondre en tant que PS Printing…" value="'+esc(c.reply||'')+'" style="flex:1;min-width:200px;margin:0"><button onclick="replyComment(\''+esc(c.id)+'\',this)">💬 Répondre</button><button onclick="likeComment(\''+esc(c.id)+'\')">❤️ Liker ('+(Number(c.admin_likes)||0)+')</button><button style="background:#7f1d1d;color:#fff" onclick="deleteComment(\''+esc(c.id)+'\')">🗑 Supprimer</button></div></div>').join(''):'<p class="muted">Aucun commentaire.</p>';
  $('leadsTable').innerHTML=table(d.leads.slice(-30).reverse().map(l=>[new Date(l.timestamp).toLocaleString('fr-FR'),l.product,l.size,l.price,l.channel,l.device]));
  $('salesTable').innerHTML=d.sales.length?table(d.sales.slice(-50).reverse().map(x=>[x.date,x.order_id,x.product,x.size,x.quantity,x.amount_eur+' €',x.status,x.city])):'<p class="muted">Aucune vente manuelle.</p>';
 }
@@ -172,6 +172,8 @@ window.savePoints=async(id,btn)=>{await post({action:'update_client_points',id:i
 window.deleteClient=async id=>{if(!confirm('Supprimer ce client ?'))return;await post({action:'delete_client',id:id});refresh()};
 window.deleteOrder=async id=>{if(!confirm('Supprimer définitivement cette commande ?'))return;await post({action:'delete_order',order_id:id});refresh()};
 window.saveOrder=async(id,btn)=>{btn.disabled=true;const box=btn.closest('div').parentElement;await post({action:'update_order',order_id:id,status:btn.parentElement.querySelector('select').value,amount_eur:box.querySelector('.amt').value,paid_eur:box.querySelector('.paid').value});refresh()};
+window.replyComment=async(id,btn)=>{await post({action:'reply_comment',id:id,reply:btn.parentElement.querySelector('input').value});refresh()};
+window.likeComment=async id=>{await post({action:'like_comment_admin',id:id});refresh()};
 window.deleteComment=async id=>{if(confirm('Supprimer ce commentaire ?')){await post({action:'delete_comment',id});refresh()}};
 window.deleteMessage=async id=>{await post({action:'delete_message',id});refresh()};
 window.deleteProduct=async id=>{if(confirm('Supprimer ce produit ?')){await post({action:'delete_product',id});refresh()}};
