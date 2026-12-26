@@ -91,6 +91,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;borde
 <div class="card"><h2>Plateformes / sources</h2><div id="platforms"></div></div></div>
 <div class="cols"><div class="card"><h2>Visites par jour</h2><div id="days"></div></div>
 <div class="card"><h2>Sources de trafic</h2><div id="sources"></div></div></div>
+<div class="card"><h2>🔔 Alertes — mauvais code admin, nouveaux clients PS Club</h2><div id="alerts"></div></div>
 <div class="card"><h2>⭐ Reviews clients — répondre, liker, supprimer (publié directement sur le site)</h2><div id="comments"></div></div>
 <div class="card"><h2>❤️ Derniers likes — qui a liké, quoi, quand</h2><div id="likesTable"></div></div>
 <div class="card"><h2>Derniers clics commande</h2><div id="leadsTable"></div></div>
@@ -163,6 +164,7 @@ function render(d){
  bars('days',countBy(d.visits,v=>new Date(v.timestamp).toLocaleDateString('fr-FR')).slice(0,7));
  bars('sources',countBy(d.visits,v=>v.utm_source||v.referrer||'Direct'));
  $('comments').innerHTML=d.comments.length?d.comments.map(c=>'<div style="border-bottom:1px solid #2a2a30;padding:12px 0"><b>'+esc(c.name)+'</b> · '+esc(c.product)+' · '+esc(c.rating)+'/5 · '+esc(c.status)+'<p>'+esc(c.comment)+'</p>'+(c.reply?'<p style="background:#1c1608;border-left:3px solid #f5c542;padding:8px 12px">⭐ <b>PS Printing :</b> '+esc(c.reply)+'</p>':'')+'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input placeholder="Répondre en tant que PS Printing…" value="'+esc(c.reply||'')+'" style="flex:1;min-width:200px;margin:0"><button onclick="replyComment(\''+esc(c.id)+'\',this)">💬 Répondre</button><button onclick="likeComment(\''+esc(c.id)+'\')">❤️ Liker ('+(Number(c.admin_likes)||0)+')</button><button style="background:#7f1d1d;color:#fff" onclick="deleteComment(\''+esc(c.id)+'\')">🗑 Supprimer</button></div></div>').join(''):'<p class="muted">Aucun commentaire.</p>';
+ $('alerts').innerHTML=(d.alerts||[]).length?(d.alerts||[]).slice(0,30).map(a=>'<div style="border-bottom:1px solid #2a2a30;padding:10px 0">'+(String(a.type).includes('PS Club')?'⭐':'🚨')+' <b>'+esc(a.type)+'</b> <span class="muted">'+new Date(a.timestamp).toLocaleString('fr-FR')+'</span><br>'+esc(a.detail)+'</div>').join(''):'<p class="muted">Aucune alerte pour le moment.</p>';
  $('leadsTable').innerHTML=table(d.leads.slice(-30).reverse().map(l=>[new Date(l.timestamp).toLocaleString('fr-FR'),l.product,l.size,l.price,l.channel,l.device]));
  $('salesTable').innerHTML=d.sales.length?table(d.sales.slice(-50).reverse().map(x=>[x.date,x.order_id,x.product,x.size,x.quantity,x.amount_eur+' €',x.status,x.city])):'<p class="muted">Aucune vente manuelle.</p>';
 }
